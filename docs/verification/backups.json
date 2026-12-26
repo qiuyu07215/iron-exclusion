@@ -1,0 +1,17 @@
+{
+  "version": "159.0.8154.110",
+  "checks": [
+    "real downloads contain the base and suspended expedition including cargo and fitting",
+    "new browser profile imports the base only after confirmation",
+    "broken, oversized and cancelled imports preserve the original file data",
+    "reload and continue in the second context preserve time, position, modules and real cargo"
+  ],
+  "errors": [],
+  "warnings": [],
+  "passed": true,
+  "gpu": "ANGLE (AMD, AMD Radeon RX 7900 XT (0x0000744C) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "bytes": {
+    "base": 655,
+    "suspended": 84484
+  }
+}

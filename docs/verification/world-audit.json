@@ -1,0 +1,157 @@
+{
+  "seeds": 512,
+  "props": 6161,
+  "grass": 27004,
+  "rubble": 4092,
+  "side": 1440,
+  "containers": 162,
+  "robots": 61,
+  "pointsChecked": 114176,
+  "undiscovered": 81920,
+  "cell": 2,
+  "radius": 2.62,
+  "traversable": 423651,
+  "connected": 423538,
+  "trailCount": 9,
+  "routes": [
+    {
+      "id": "south",
+      "steps": 1,
+      "distance": 55
+    },
+    {
+      "id": "west",
+      "steps": 13,
+      "distance": 723
+    },
+    {
+      "id": "east",
+      "steps": 14,
+      "distance": 783
+    },
+    {
+      "id": "north",
+      "steps": 1,
+      "distance": 1004
+    },
+    {
+      "id": "ridge",
+      "steps": 24,
+      "distance": 1114
+    },
+    {
+      "id": "arc",
+      "steps": 23,
+      "distance": 1096
+    },
+    {
+      "id": "dock",
+      "steps": 7,
+      "distance": 733
+    },
+    {
+      "id": "garden",
+      "steps": 4,
+      "distance": 742
+    },
+    {
+      "id": "mill",
+      "steps": 1,
+      "distance": 312
+    },
+    {
+      "id": "yard",
+      "steps": 7,
+      "distance": 306
+    },
+    {
+      "id": "power",
+      "steps": 7,
+      "distance": 291
+    },
+    {
+      "id": "wood",
+      "steps": 11,
+      "distance": 637
+    },
+    {
+      "id": "lab",
+      "steps": 16,
+      "distance": 605
+    },
+    {
+      "id": "town",
+      "steps": 1,
+      "distance": 550
+    },
+    {
+      "id": "quarry",
+      "steps": 21,
+      "distance": 1030
+    },
+    {
+      "id": "array",
+      "steps": 23,
+      "distance": 1006
+    },
+    {
+      "id": "breaker",
+      "steps": 7,
+      "distance": 573
+    },
+    {
+      "id": "farm",
+      "steps": 4,
+      "distance": 582
+    }
+  ],
+  "weather": {
+    "clear": 107,
+    "rain": 101,
+    "dust": 88,
+    "night": 107,
+    "mist": 109
+  },
+  "ports": {
+    "south": 265,
+    "west": 162,
+    "dock": 175,
+    "garden": 171,
+    "arc": 140,
+    "ridge": 174,
+    "east": 173,
+    "north": 164
+  },
+  "events": {
+    "cargo": 177,
+    "radio": 173,
+    "arc": 162
+  },
+  "zones": {
+    "yard": 50,
+    "lab": 48,
+    "breaker": 54,
+    "farm": 58,
+    "town": 50,
+    "power": 30,
+    "wood": 61,
+    "array": 51,
+    "quarry": 56,
+    "mill": 54
+  },
+  "types": {
+    "patrol": 12732,
+    "dart": 7013,
+    "warden": 4831,
+    "link": 5120,
+    "prime": 1536
+  },
+  "sleepers": {
+    "min": 8,
+    "max": 24,
+    "mean": 16.25
+  },
+  "issues": [],
+  "totalIssues": 0,
+  "passed": true
+}

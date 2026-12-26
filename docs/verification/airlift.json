@@ -1,0 +1,43 @@
+{
+  "version": "159.0.8154.110",
+  "gpu": "ANGLE (AMD, AMD Radeon RX 7900 XT (0x0000744C) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "errors": [],
+  "warnings": [],
+  "passed": true,
+  "pointerLock": true,
+  "airborne": {
+    "x": 8.16713970468733,
+    "z": 180.13528250002165,
+    "start": 52,
+    "floor": 1.8386409986448726,
+    "altitude": 44.83864099864487,
+    "yaw": -1.5140876137281323
+  },
+  "cache": {
+    "id": 162,
+    "x": 8.16713970468733,
+    "z": 180.13528250002165,
+    "zone": "road",
+    "kind": "rare",
+    "bag": [
+      {
+        "id": "dynamo",
+        "qty": 1
+      },
+      {
+        "id": "plasma",
+        "qty": 1
+      },
+      {
+        "id": "lens",
+        "qty": 1
+      },
+      {
+        "id": "log",
+        "qty": 1
+      }
+    ],
+    "opened": false,
+    "discovered": false
+  }
+}

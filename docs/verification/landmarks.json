@@ -1,0 +1,136 @@
+{
+  "version": "159.0.8154.110",
+  "fixture": true,
+  "views": [
+    {
+      "name": "foundry",
+      "actual": "铸铁工区",
+      "hull": "atlas",
+      "seed": 716042,
+      "x": 0,
+      "z": 80,
+      "angle": 0
+    },
+    {
+      "name": "terminal",
+      "actual": "西岸货场",
+      "hull": "mason",
+      "seed": 716042,
+      "x": -296,
+      "z": 155,
+      "angle": 90
+    },
+    {
+      "name": "energy",
+      "actual": "曙光能源站",
+      "hull": "bastion",
+      "seed": 716042,
+      "x": 220,
+      "z": 233,
+      "angle": 0
+    },
+    {
+      "name": "pine",
+      "actual": "雾杉岭",
+      "hull": "courier",
+      "seed": 716042,
+      "x": -220,
+      "z": -173,
+      "angle": -21
+    },
+    {
+      "name": "campus",
+      "actual": "零号研究所",
+      "hull": "atlas",
+      "seed": 716042,
+      "x": 220,
+      "z": -155,
+      "angle": 11
+    },
+    {
+      "name": "village",
+      "actual": "北麓旧城",
+      "hull": "courier",
+      "seed": 716042,
+      "x": 0,
+      "z": -156,
+      "angle": 0
+    },
+    {
+      "name": "river",
+      "actual": "工业区外环",
+      "hull": "mason",
+      "seed": 716042,
+      "x": 0,
+      "z": -91,
+      "angle": 54
+    },
+    {
+      "name": "gate",
+      "actual": "南线回收站",
+      "hull": "atlas",
+      "seed": 716042,
+      "x": 0,
+      "z": 367,
+      "angle": -138
+    },
+    {
+      "name": "dome",
+      "actual": "零号研究所",
+      "hull": "bastion",
+      "seed": 2,
+      "x": 213,
+      "z": -226,
+      "angle": 42
+    },
+    {
+      "name": "depot",
+      "actual": "西岸货场",
+      "hull": "mason",
+      "seed": 3,
+      "x": -220,
+      "z": 155,
+      "angle": -70
+    },
+    {
+      "name": "quarry",
+      "actual": "赤砾矿坑",
+      "hull": "bastion",
+      "seed": 716042,
+      "x": -520,
+      "z": -486,
+      "angle": -29
+    },
+    {
+      "name": "array",
+      "actual": "天穹阵列",
+      "hull": "courier",
+      "seed": 716042,
+      "x": 520,
+      "z": -401,
+      "angle": 18
+    },
+    {
+      "name": "breaker",
+      "actual": "泊湾拆解坞",
+      "hull": "mason",
+      "seed": 716042,
+      "x": -530,
+      "z": 502,
+      "angle": -135
+    },
+    {
+      "name": "farm",
+      "actual": "日镜温室",
+      "hull": "atlas",
+      "seed": 716042,
+      "x": 520,
+      "z": 563,
+      "angle": -12
+    }
+  ],
+  "passed": true,
+  "gpu": "ANGLE (AMD, AMD Radeon RX 7900 XT (0x0000744C) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "errors": [],
+  "warnings": []
+}

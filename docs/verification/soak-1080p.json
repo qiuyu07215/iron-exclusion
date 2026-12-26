@@ -1,0 +1,792 @@
+{
+  "gpu": "ANGLE (AMD, AMD Radeon RX 7900 XT (0x0000744C) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "version": "159.0.8154.113",
+  "viewport": [
+    1920,
+    1080
+  ],
+  "quality": 2,
+  "samples": [
+    {
+      "seed": 716042,
+      "label": "晴朗",
+      "loadMs": 2296,
+      "raid": {
+        "heapMB": 17.19,
+        "arraysMB": 69.09,
+        "nodes": 287,
+        "listeners": 50,
+        "gl": {
+          "Buffer": 714,
+          "Texture": 49,
+          "Program": 27,
+          "Framebuffer": 4,
+          "Renderbuffer": 1,
+          "VertexArray": 166,
+          "Shader": 0
+        },
+        "audio": 0.02814352488515813
+      },
+      "garage": {
+        "heapMB": 15.17,
+        "arraysMB": 68.54,
+        "nodes": 366,
+        "listeners": 55,
+        "gl": {
+          "Buffer": 733,
+          "Texture": 51,
+          "Program": 29,
+          "Framebuffer": 6,
+          "Renderbuffer": 3,
+          "VertexArray": 167,
+          "Shader": 0
+        },
+        "audio": 0.051636698460706884
+      },
+      "framesAtSpawn": {
+        "samples": 126,
+        "meanFps": 60,
+        "p50ms": 16.7,
+        "p95ms": 16.8,
+        "p99ms": 16.9,
+        "drawCalls": 267.9
+      },
+      "driving": {
+        "samples": 198,
+        "meanFps": 60,
+        "p50ms": 16.7,
+        "p95ms": 16.8,
+        "p99ms": 16.9,
+        "drawCalls": 258.1
+      }
+    },
+    {
+      "seed": 1,
+      "label": "扬尘",
+      "loadMs": 208,
+      "raid": {
+        "heapMB": 17.83,
+        "arraysMB": 69.09,
+        "nodes": 287,
+        "listeners": 50,
+        "gl": {
+          "Buffer": 768,
+          "Texture": 49,
+          "Program": 27,
+          "Framebuffer": 4,
+          "Renderbuffer": 1,
+          "VertexArray": 177,
+          "Shader": 0
+        },
+        "audio": 0.051636698460706884
+      },
+      "garage": {
+        "heapMB": 15.53,
+        "arraysMB": 68.54,
+        "nodes": 366,
+        "listeners": 55,
+        "gl": {
+          "Buffer": 733,
+          "Texture": 51,
+          "Program": 29,
+          "Framebuffer": 6,
+          "Renderbuffer": 3,
+          "VertexArray": 167,
+          "Shader": 0
+        },
+        "audio": 0.0526547587747765
+      },
+      "framesAtSpawn": {
+        "samples": 126,
+        "meanFps": 60,
+        "p50ms": 16.7,
+        "p95ms": 16.8,
+        "p99ms": 16.8,
+        "drawCalls": 259.9
+      },
+      "driving": {
+        "samples": 198,
+        "meanFps": 60,
+        "p50ms": 16.7,
+        "p95ms": 16.8,
+        "p99ms": 17,
+        "drawCalls": 254.6
+      }
+    },
+    {
+      "seed": 2,
+      "label": "静夜",
+      "loadMs": 166,
+      "raid": {
+        "heapMB": 18.49,
+        "arraysMB": 69.09,
+        "nodes": 288,
+        "listeners": 50,
+        "gl": {
+          "Buffer": 771,
+          "Texture": 50,
+          "Program": 28,
+          "Framebuffer": 4,
+          "Renderbuffer": 1,
+          "VertexArray": 178,
+          "Shader": 0
+        },
+        "audio": 0.0526547587747765
+      },
+      "garage": {
+        "heapMB": 15.63,
+        "arraysMB": 68.54,
+        "nodes": 366,
+        "listeners": 55,
+        "gl": {
+          "Buffer": 733,
+          "Texture": 51,
+          "Program": 29,
+          "Framebuffer": 6,
+          "Renderbuffer": 3,
+          "VertexArray": 167,
+          "Shader": 0
+        },
+        "audio": 0.0526547587747765
+      },
+      "framesAtSpawn": {
+        "samples": 126,
+        "meanFps": 60,
+        "p50ms": 16.7,
+        "p95ms": 16.8,
+        "p99ms": 16.9,
+        "drawCalls": 266.9
+      },
+      "driving": {
+        "samples": 198,
+        "meanFps": 60,
+        "p50ms": 16.7,
+        "p95ms": 16.8,
+        "p99ms": 16.9,
+        "drawCalls": 259.3
+      }
+    },
+    {
+      "seed": 5,
+      "label": "晨雾",
+      "loadMs": 201,
+      "raid": {
+        "heapMB": 18.62,
+        "arraysMB": 69.08,
+        "nodes": 289,
+        "listeners": 50,
+        "gl": {
+          "Buffer": 771,
+          "Texture": 50,
+          "Program": 28,
+          "Framebuffer": 4,
+          "Renderbuffer": 1,
+          "VertexArray": 178,
+          "Shader": 0
+        },
+        "audio": 0.0526547587747765
+      },
+      "garage": {
+        "heapMB": 15.74,
+        "arraysMB": 68.54,
+        "nodes": 366,
+        "listeners": 55,
+        "gl": {
+          "Buffer": 733,
+          "Texture": 51,
+          "Program": 29,
+          "Framebuffer": 6,
+          "Renderbuffer": 3,
+          "VertexArray": 167,
+          "Shader": 0
+        },
+        "audio": 0.07707024236862768
+      },
+      "framesAtSpawn": {
+        "samples": 126,
+        "meanFps": 60,
+        "p50ms": 16.7,
+        "p95ms": 16.8,
+        "p99ms": 16.9,
+        "drawCalls": 255.7
+      },
+      "driving": {
+        "samples": 198,
+        "meanFps": 60,
+        "p50ms": 16.7,
+        "p95ms": 16.8,
+        "p99ms": 16.9,
+        "drawCalls": 251.6
+      }
+    },
+    {
+      "seed": 3,
+      "label": "阵雨",
+      "loadMs": 242,
+      "raid": {
+        "heapMB": 18.68,
+        "arraysMB": 69.11,
+        "nodes": 288,
+        "listeners": 50,
+        "gl": {
+          "Buffer": 772,
+          "Texture": 50,
+          "Program": 29,
+          "Framebuffer": 4,
+          "Renderbuffer": 1,
+          "VertexArray": 180,
+          "Shader": 0
+        },
+        "audio": 0.07707024236862768
+      },
+      "garage": {
+        "heapMB": 15.8,
+        "arraysMB": 68.54,
+        "nodes": 366,
+        "listeners": 55,
+        "gl": {
+          "Buffer": 733,
+          "Texture": 51,
+          "Program": 29,
+          "Framebuffer": 6,
+          "Renderbuffer": 3,
+          "VertexArray": 168,
+          "Shader": 0
+        },
+        "audio": 0.07707024236862768
+      },
+      "framesAtSpawn": {
+        "samples": 126,
+        "meanFps": 60,
+        "p50ms": 16.7,
+        "p95ms": 16.8,
+        "p99ms": 16.8,
+        "drawCalls": 265.9
+      },
+      "driving": {
+        "samples": 198,
+        "meanFps": 60,
+        "p50ms": 16.7,
+        "p95ms": 16.8,
+        "p99ms": 16.9,
+        "drawCalls": 258.3
+      }
+    },
+    {
+      "seed": 716042,
+      "label": "晴朗",
+      "loadMs": 130,
+      "raid": {
+        "heapMB": 18.07,
+        "arraysMB": 69.09,
+        "nodes": 287,
+        "listeners": 51,
+        "gl": {
+          "Buffer": 767,
+          "Texture": 49,
+          "Program": 27,
+          "Framebuffer": 4,
+          "Renderbuffer": 1,
+          "VertexArray": 178,
+          "Shader": 0
+        },
+        "audio": 0.07707024236862768
+      },
+      "garage": {
+        "heapMB": 15.75,
+        "arraysMB": 68.54,
+        "nodes": 366,
+        "listeners": 55,
+        "gl": {
+          "Buffer": 733,
+          "Texture": 51,
+          "Program": 29,
+          "Framebuffer": 6,
+          "Renderbuffer": 3,
+          "VertexArray": 168,
+          "Shader": 0
+        },
+        "audio": 0.07707024236862768
+      },
+      "framesAtSpawn": {
+        "samples": 126,
+        "meanFps": 60,
+        "p50ms": 16.7,
+        "p95ms": 16.8,
+        "p99ms": 16.9,
+        "drawCalls": 267.7
+      },
+      "driving": {
+        "samples": 198,
+        "meanFps": 60,
+        "p50ms": 16.7,
+        "p95ms": 16.8,
+        "p99ms": 17,
+        "drawCalls": 258.3
+      }
+    },
+    {
+      "seed": 716042,
+      "label": "晴朗",
+      "loadMs": 159,
+      "raid": {
+        "heapMB": 18.12,
+        "arraysMB": 69.09,
+        "nodes": 287,
+        "listeners": 51,
+        "gl": {
+          "Buffer": 767,
+          "Texture": 49,
+          "Program": 27,
+          "Framebuffer": 4,
+          "Renderbuffer": 1,
+          "VertexArray": 178,
+          "Shader": 0
+        },
+        "audio": 0.07707024236862768
+      },
+      "garage": {
+        "heapMB": 15.9,
+        "arraysMB": 68.54,
+        "nodes": 366,
+        "listeners": 55,
+        "gl": {
+          "Buffer": 733,
+          "Texture": 51,
+          "Program": 29,
+          "Framebuffer": 6,
+          "Renderbuffer": 3,
+          "VertexArray": 168,
+          "Shader": 0
+        },
+        "audio": 0.07707024236862768
+      },
+      "framesAtSpawn": {
+        "samples": 126,
+        "meanFps": 60,
+        "p50ms": 16.7,
+        "p95ms": 16.8,
+        "p99ms": 16.9,
+        "drawCalls": 267.7
+      },
+      "driving": {
+        "samples": 198,
+        "meanFps": 60,
+        "p50ms": 16.7,
+        "p95ms": 16.8,
+        "p99ms": 17,
+        "drawCalls": 258.3
+      }
+    },
+    {
+      "seed": 716042,
+      "label": "晴朗",
+      "loadMs": 162,
+      "raid": {
+        "heapMB": 18.45,
+        "arraysMB": 69.09,
+        "nodes": 287,
+        "listeners": 50,
+        "gl": {
+          "Buffer": 767,
+          "Texture": 49,
+          "Program": 27,
+          "Framebuffer": 4,
+          "Renderbuffer": 1,
+          "VertexArray": 178,
+          "Shader": 0
+        },
+        "audio": 0.07707024236862768
+      },
+      "garage": {
+        "heapMB": 15.95,
+        "arraysMB": 68.54,
+        "nodes": 366,
+        "listeners": 55,
+        "gl": {
+          "Buffer": 733,
+          "Texture": 51,
+          "Program": 29,
+          "Framebuffer": 6,
+          "Renderbuffer": 3,
+          "VertexArray": 168,
+          "Shader": 0
+        },
+        "audio": 0.07707024236862768
+      },
+      "framesAtSpawn": {
+        "samples": 126,
+        "meanFps": 60,
+        "p50ms": 16.7,
+        "p95ms": 16.8,
+        "p99ms": 16.9,
+        "drawCalls": 267.7
+      },
+      "driving": {
+        "samples": 198,
+        "meanFps": 60,
+        "p50ms": 16.7,
+        "p95ms": 16.8,
+        "p99ms": 16.9,
+        "drawCalls": 258.2
+      }
+    },
+    {
+      "seed": 1,
+      "label": "扬尘",
+      "loadMs": 176,
+      "raid": {
+        "heapMB": 18.45,
+        "arraysMB": 69.09,
+        "nodes": 287,
+        "listeners": 51,
+        "gl": {
+          "Buffer": 768,
+          "Texture": 49,
+          "Program": 27,
+          "Framebuffer": 4,
+          "Renderbuffer": 1,
+          "VertexArray": 178,
+          "Shader": 0
+        },
+        "audio": 0.07707024236862768
+      },
+      "garage": {
+        "heapMB": 16,
+        "arraysMB": 68.54,
+        "nodes": 366,
+        "listeners": 55,
+        "gl": {
+          "Buffer": 733,
+          "Texture": 51,
+          "Program": 29,
+          "Framebuffer": 6,
+          "Renderbuffer": 3,
+          "VertexArray": 168,
+          "Shader": 0
+        },
+        "audio": 0.07707024236862768
+      },
+      "framesAtSpawn": {
+        "samples": 126,
+        "meanFps": 60,
+        "p50ms": 16.7,
+        "p95ms": 16.8,
+        "p99ms": 16.8,
+        "drawCalls": 259.7
+      },
+      "driving": {
+        "samples": 198,
+        "meanFps": 60,
+        "p50ms": 16.7,
+        "p95ms": 16.8,
+        "p99ms": 16.8,
+        "drawCalls": 254.7
+      }
+    },
+    {
+      "seed": 2,
+      "label": "静夜",
+      "loadMs": 145,
+      "raid": {
+        "heapMB": 18.99,
+        "arraysMB": 69.09,
+        "nodes": 288,
+        "listeners": 51,
+        "gl": {
+          "Buffer": 771,
+          "Texture": 50,
+          "Program": 28,
+          "Framebuffer": 4,
+          "Renderbuffer": 1,
+          "VertexArray": 179,
+          "Shader": 0
+        },
+        "audio": 0.07707024236862768
+      },
+      "garage": {
+        "heapMB": 15.98,
+        "arraysMB": 68.54,
+        "nodes": 366,
+        "listeners": 55,
+        "gl": {
+          "Buffer": 733,
+          "Texture": 51,
+          "Program": 29,
+          "Framebuffer": 6,
+          "Renderbuffer": 3,
+          "VertexArray": 168,
+          "Shader": 0
+        },
+        "audio": 0.07707024236862768
+      },
+      "framesAtSpawn": {
+        "samples": 126,
+        "meanFps": 60,
+        "p50ms": 16.7,
+        "p95ms": 16.8,
+        "p99ms": 16.8,
+        "drawCalls": 266.7
+      },
+      "driving": {
+        "samples": 198,
+        "meanFps": 60,
+        "p50ms": 16.7,
+        "p95ms": 16.8,
+        "p99ms": 16.9,
+        "drawCalls": 259.4
+      }
+    },
+    {
+      "seed": 5,
+      "label": "晨雾",
+      "loadMs": 184,
+      "raid": {
+        "heapMB": 18.92,
+        "arraysMB": 69.08,
+        "nodes": 288,
+        "listeners": 50,
+        "gl": {
+          "Buffer": 771,
+          "Texture": 50,
+          "Program": 28,
+          "Framebuffer": 4,
+          "Renderbuffer": 1,
+          "VertexArray": 179,
+          "Shader": 0
+        },
+        "audio": 0.07707024236862768
+      },
+      "garage": {
+        "heapMB": 16.04,
+        "arraysMB": 68.54,
+        "nodes": 366,
+        "listeners": 55,
+        "gl": {
+          "Buffer": 733,
+          "Texture": 51,
+          "Program": 29,
+          "Framebuffer": 6,
+          "Renderbuffer": 3,
+          "VertexArray": 168,
+          "Shader": 0
+        },
+        "audio": 0.07707024236862768
+      },
+      "framesAtSpawn": {
+        "samples": 126,
+        "meanFps": 60,
+        "p50ms": 16.7,
+        "p95ms": 16.8,
+        "p99ms": 16.8,
+        "drawCalls": 255.7
+      },
+      "driving": {
+        "samples": 198,
+        "meanFps": 60,
+        "p50ms": 16.7,
+        "p95ms": 16.8,
+        "p99ms": 16.9,
+        "drawCalls": 251.9
+      }
+    },
+    {
+      "seed": 3,
+      "label": "阵雨",
+      "loadMs": 178,
+      "raid": {
+        "heapMB": 18.98,
+        "arraysMB": 69.11,
+        "nodes": 288,
+        "listeners": 50,
+        "gl": {
+          "Buffer": 772,
+          "Texture": 50,
+          "Program": 29,
+          "Framebuffer": 4,
+          "Renderbuffer": 1,
+          "VertexArray": 180,
+          "Shader": 0
+        },
+        "audio": 0.07707024236862768
+      },
+      "garage": {
+        "heapMB": 16.05,
+        "arraysMB": 68.54,
+        "nodes": 366,
+        "listeners": 55,
+        "gl": {
+          "Buffer": 733,
+          "Texture": 51,
+          "Program": 29,
+          "Framebuffer": 6,
+          "Renderbuffer": 3,
+          "VertexArray": 168,
+          "Shader": 0
+        },
+        "audio": 0.07707024236862768
+      },
+      "framesAtSpawn": {
+        "samples": 126,
+        "meanFps": 60,
+        "p50ms": 16.7,
+        "p95ms": 16.8,
+        "p99ms": 16.9,
+        "drawCalls": 265.7
+      },
+      "driving": {
+        "samples": 198,
+        "meanFps": 60,
+        "p50ms": 16.7,
+        "p95ms": 16.8,
+        "p99ms": 16.9,
+        "drawCalls": 258.5
+      }
+    },
+    {
+      "seed": 716042,
+      "label": "晴朗",
+      "loadMs": 212,
+      "raid": {
+        "heapMB": 18.35,
+        "arraysMB": 69.09,
+        "nodes": 287,
+        "listeners": 50,
+        "gl": {
+          "Buffer": 767,
+          "Texture": 49,
+          "Program": 27,
+          "Framebuffer": 4,
+          "Renderbuffer": 1,
+          "VertexArray": 178,
+          "Shader": 0
+        },
+        "audio": 0.07707024236862768
+      },
+      "garage": {
+        "heapMB": 16.01,
+        "arraysMB": 68.54,
+        "nodes": 366,
+        "listeners": 55,
+        "gl": {
+          "Buffer": 733,
+          "Texture": 51,
+          "Program": 29,
+          "Framebuffer": 6,
+          "Renderbuffer": 3,
+          "VertexArray": 168,
+          "Shader": 0
+        },
+        "audio": 0.07707024236862768
+      },
+      "framesAtSpawn": {
+        "samples": 126,
+        "meanFps": 60,
+        "p50ms": 16.7,
+        "p95ms": 16.8,
+        "p99ms": 16.8,
+        "drawCalls": 267.7
+      },
+      "driving": {
+        "samples": 198,
+        "meanFps": 60,
+        "p50ms": 16.7,
+        "p95ms": 16.8,
+        "p99ms": 16.8,
+        "drawCalls": 258.2
+      }
+    },
+    {
+      "seed": 716042,
+      "label": "晴朗",
+      "loadMs": 150,
+      "raid": {
+        "heapMB": 18.54,
+        "arraysMB": 69.09,
+        "nodes": 287,
+        "listeners": 51,
+        "gl": {
+          "Buffer": 767,
+          "Texture": 49,
+          "Program": 27,
+          "Framebuffer": 4,
+          "Renderbuffer": 1,
+          "VertexArray": 178,
+          "Shader": 0
+        },
+        "audio": 0.07707024236862768
+      },
+      "garage": {
+        "heapMB": 16.06,
+        "arraysMB": 68.54,
+        "nodes": 366,
+        "listeners": 55,
+        "gl": {
+          "Buffer": 733,
+          "Texture": 51,
+          "Program": 29,
+          "Framebuffer": 6,
+          "Renderbuffer": 3,
+          "VertexArray": 168,
+          "Shader": 0
+        },
+        "audio": 0.07750413610802018
+      },
+      "framesAtSpawn": {
+        "samples": 126,
+        "meanFps": 60,
+        "p50ms": 16.7,
+        "p95ms": 16.8,
+        "p99ms": 16.9,
+        "drawCalls": 267.7
+      },
+      "driving": {
+        "samples": 198,
+        "meanFps": 60,
+        "p50ms": 16.7,
+        "p95ms": 16.8,
+        "p99ms": 16.9,
+        "drawCalls": 258.3
+      }
+    }
+  ],
+  "errors": [],
+  "warnings": [],
+  "menuBefore": {
+    "Buffer": 163,
+    "Texture": 20,
+    "Program": 20,
+    "Framebuffer": 6,
+    "Renderbuffer": 3,
+    "VertexArray": 54,
+    "Shader": 0
+  },
+  "glComparison": {
+    "from": 7,
+    "to": 14
+  },
+  "cacheGrowth": {
+    "Buffer": 0,
+    "Texture": 0,
+    "Program": 0,
+    "Framebuffer": 0,
+    "Renderbuffer": 0,
+    "VertexArray": 1,
+    "Shader": 0
+  },
+  "menuAfter": {
+    "Buffer": 163,
+    "Texture": 20,
+    "Program": 20,
+    "Framebuffer": 6,
+    "Renderbuffer": 3,
+    "VertexArray": 54,
+    "Shader": 0
+  },
+  "diff": {
+    "heapMB": 0.89,
+    "nodes": 0,
+    "arraysMB": 0
+  },
+  "passed": true
+}

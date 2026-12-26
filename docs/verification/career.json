@@ -1,0 +1,318 @@
+{
+  "mode": "deterministic simulation, known generated waypoints, simulated controls",
+  "sorties": [
+    {
+      "zone": "yard",
+      "port": "south",
+      "seed": 716042,
+      "hull": "atlas",
+      "seconds": 45.7,
+      "meters": 702,
+      "opened": 2,
+      "outcome": "extracted",
+      "credits": 6508,
+      "level": 2,
+      "cargo": 4143,
+      "blueprints": [
+        "echo"
+      ],
+      "contracts": 4,
+      "hp": 155,
+      "kills": 6,
+      "event": true,
+      "visits": [
+        "yard"
+      ]
+    },
+    {
+      "zone": "mill",
+      "port": "west",
+      "seed": 26,
+      "hull": "courier",
+      "seconds": 51.6,
+      "meters": 1043,
+      "opened": 2,
+      "outcome": "extracted",
+      "credits": 12694,
+      "level": 3,
+      "cargo": 4320,
+      "blueprints": [
+        "firefly"
+      ],
+      "contracts": 6,
+      "hp": 108,
+      "kills": 8,
+      "event": true,
+      "visits": [
+        "mill",
+        "yard"
+      ]
+    },
+    {
+      "zone": "power",
+      "port": "east",
+      "seed": 4,
+      "hull": "atlas",
+      "seconds": 58.5,
+      "meters": 798,
+      "opened": 2,
+      "outcome": "extracted",
+      "credits": 18125,
+      "level": 4,
+      "cargo": 5980,
+      "blueprints": [
+        "dynamo"
+      ],
+      "contracts": 6,
+      "hp": 155,
+      "kills": 5,
+      "event": true,
+      "visits": [
+        "power"
+      ]
+    },
+    {
+      "zone": "farm",
+      "port": "garden",
+      "seed": 27,
+      "hull": "mason",
+      "seconds": 59.7,
+      "meters": 869,
+      "opened": 2,
+      "outcome": "extracted",
+      "credits": 16931,
+      "level": 5,
+      "cargo": 3381,
+      "blueprints": [
+        "phase"
+      ],
+      "contracts": 7,
+      "hp": 168,
+      "kills": 4,
+      "event": true,
+      "visits": [
+        "farm"
+      ]
+    },
+    {
+      "zone": "breaker",
+      "port": "dock",
+      "seed": 0,
+      "hull": "mason",
+      "seconds": 47.3,
+      "meters": 707,
+      "opened": 2,
+      "outcome": "extracted",
+      "credits": 28127,
+      "level": 6,
+      "cargo": 5066,
+      "blueprints": [
+        "tide"
+      ],
+      "contracts": 13,
+      "hp": 168,
+      "kills": 5,
+      "event": true,
+      "visits": [
+        "breaker"
+      ]
+    },
+    {
+      "zone": "wood",
+      "port": "ridge",
+      "seed": 6,
+      "hull": "mason",
+      "seconds": 84.7,
+      "meters": 1273,
+      "opened": 2,
+      "outcome": "extracted",
+      "credits": 34417,
+      "level": 7,
+      "cargo": 5052,
+      "blueprints": [],
+      "contracts": 13,
+      "hp": 168,
+      "kills": 11,
+      "event": true,
+      "visits": [
+        "mill",
+        "wood",
+        "quarry"
+      ]
+    },
+    {
+      "zone": "town",
+      "port": "north",
+      "seed": 34,
+      "hull": "bastion",
+      "seconds": 75,
+      "meters": 1132,
+      "opened": 2,
+      "outcome": "extracted",
+      "credits": 29925,
+      "level": 7,
+      "cargo": 4552,
+      "blueprints": [],
+      "contracts": 14,
+      "hp": 238,
+      "kills": 8,
+      "event": true,
+      "visits": [
+        "mill",
+        "town"
+      ]
+    },
+    {
+      "zone": "lab",
+      "port": "arc",
+      "seed": 56,
+      "hull": "bastion",
+      "seconds": 111,
+      "meters": 1407,
+      "opened": 4,
+      "outcome": "extracted",
+      "credits": 47397,
+      "level": 9,
+      "cargo": 7866,
+      "blueprints": [
+        "magnet"
+      ],
+      "contracts": 21,
+      "hp": 216,
+      "kills": 10,
+      "event": true,
+      "visits": [
+        "lab",
+        "array"
+      ]
+    },
+    {
+      "zone": "quarry",
+      "port": "ridge",
+      "seed": 33,
+      "hull": "bastion",
+      "seconds": 104.7,
+      "meters": 1331,
+      "opened": 4,
+      "outcome": "extracted",
+      "credits": 53893,
+      "level": 9,
+      "cargo": 5173,
+      "blueprints": [],
+      "contracts": 21,
+      "hp": 238,
+      "kills": 9,
+      "event": true,
+      "visits": [
+        "yard",
+        "quarry"
+      ]
+    },
+    {
+      "zone": "array",
+      "port": "arc",
+      "seed": 21,
+      "hull": "bastion",
+      "seconds": 94.8,
+      "meters": 1297,
+      "opened": 3,
+      "outcome": "extracted",
+      "credits": 61024,
+      "level": 10,
+      "cargo": 5313,
+      "blueprints": [],
+      "contracts": 21,
+      "hp": 238,
+      "kills": 15,
+      "event": true,
+      "visits": [
+        "lab",
+        "array"
+      ]
+    }
+  ],
+  "passed": true,
+  "totals": {
+    "runs": 10,
+    "wins": 10,
+    "opened": 25,
+    "recovered": 121,
+    "value": 50846,
+    "robots": 81,
+    "elites": 4,
+    "travel": 10559,
+    "regions": [
+      "yard",
+      "mill",
+      "power",
+      "farm",
+      "breaker",
+      "wood",
+      "quarry",
+      "town",
+      "lab",
+      "array"
+    ],
+    "scans": 41,
+    "event": 10,
+    "epic": 52,
+    "data": 30,
+    "parts": 28,
+    "sales": 50846,
+    "equipped": [
+      "v1",
+      "echo",
+      "firefly",
+      "p1",
+      "dynamo",
+      "phase",
+      "tide",
+      "magnet"
+    ],
+    "highest": 7866,
+    "ports": [
+      "南线接驳站",
+      "西港坡道",
+      "东侧闸门",
+      "温室专线",
+      "旧港渡口",
+      "山麓索道",
+      "北部中继站",
+      "科研专线"
+    ],
+    "repairs": 1,
+    "winStreak": 10,
+    "bestStreak": 10
+  },
+  "contracts": [
+    "T11",
+    "T21",
+    "T31",
+    "T32",
+    "T12",
+    "T33",
+    "T34",
+    "T22",
+    "T23",
+    "T24",
+    "T25",
+    "T26",
+    "T27",
+    "T13",
+    "T14",
+    "T15",
+    "T16",
+    "T17",
+    "T35",
+    "T36",
+    "T37"
+  ],
+  "blueprints": [
+    "echo",
+    "firefly",
+    "dynamo",
+    "phase",
+    "tide",
+    "magnet"
+  ]
+}

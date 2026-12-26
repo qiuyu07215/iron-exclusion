@@ -1,0 +1,45 @@
+{
+  "browser": "159.0.8154.110",
+  "gpu": "ANGLE (AMD, AMD Radeon RX 7900 XT (0x0000744C) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "steps": [
+    {
+      "name": "pulses and scan",
+      "kills": 1,
+      "scans": 1,
+      "energy": 81,
+      "hp": 155,
+      "z": 256.65566666666734,
+      "enemy": "offline"
+    },
+    {
+      "name": "returned with the actual remains of a disabled machine",
+      "cargo": [
+        {
+          "id": "cpu",
+          "qty": 1
+        }
+      ],
+      "kills": 1,
+      "seconds": 27.433333333333056
+    },
+    {
+      "name": "repair used in field",
+      "damaged": "115 / 155",
+      "restored": "155 / 155"
+    },
+    {
+      "name": "loss through hostile machine damage",
+      "outcome": "broken",
+      "seconds": 47.2499999999986,
+      "postRecovery": 66
+    },
+    {
+      "name": "successful repair and new deployment",
+      "cost": 267,
+      "vehicle": "courier"
+    }
+  ],
+  "errors": [],
+  "warnings": [],
+  "passed": true
+}

@@ -1,0 +1,21 @@
+{
+  "browser": "159.0.8154.110",
+  "gpu": "ANGLE (AMD, AMD Radeon RX 7900 XT (0x0000744C) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "checks": [
+    {
+      "name": "mute, guide, credits, settings, refresh and defaults"
+    },
+    {
+      "name": "seed clamp, launch on seed blur, pause, district navigation and map pins"
+    },
+    {
+      "name": "single-item transfer, double click, drag, reorder, merge, discard and recover"
+    },
+    {
+      "name": "cancelled destructive confirmation retains active mission and recovered items"
+    }
+  ],
+  "errors": [],
+  "warnings": [],
+  "passed": true
+}

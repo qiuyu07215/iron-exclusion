@@ -1,0 +1,117 @@
+{
+  "node": "v26.13.0",
+  "os": "win32 10.0.26300 x64",
+  "startedAt": "2026-12-18T10:41:44.289Z",
+  "bytes": 820287,
+  "sha256": "69a2662ae09b00765ed5b9a958d8d5ab86a68520d86ac0c5cd7bf3a34afacde3",
+  "runs": [
+    {
+      "name": "unit",
+      "status": 0,
+      "ms": 2454,
+      "passed": true
+    },
+    {
+      "name": "world-audit",
+      "status": 0,
+      "ms": 1176,
+      "passed": true
+    },
+    {
+      "name": "career",
+      "status": 0,
+      "ms": 2576,
+      "passed": true
+    },
+    {
+      "name": "acceptance",
+      "status": 0,
+      "ms": 36489,
+      "passed": true,
+      "errors": 0,
+      "warnings": 0
+    },
+    {
+      "name": "backups",
+      "status": 0,
+      "ms": 17045,
+      "passed": true,
+      "errors": 0,
+      "warnings": 0
+    },
+    {
+      "name": "assembly",
+      "status": 0,
+      "ms": 40128,
+      "passed": true,
+      "errors": 0,
+      "warnings": 0
+    },
+    {
+      "name": "interactions",
+      "status": 0,
+      "ms": 22583,
+      "passed": true,
+      "errors": 0,
+      "warnings": 0
+    },
+    {
+      "name": "combat",
+      "status": 0,
+      "ms": 83715,
+      "passed": true,
+      "errors": 0,
+      "warnings": 0
+    },
+    {
+      "name": "airlift",
+      "status": 0,
+      "ms": 82427,
+      "passed": true,
+      "errors": 0,
+      "warnings": 0
+    },
+    {
+      "name": "scenarios",
+      "status": 0,
+      "ms": 22963,
+      "passed": true,
+      "errors": 0,
+      "warnings": 0
+    },
+    {
+      "name": "landmarks",
+      "status": 0,
+      "ms": 49634,
+      "passed": true,
+      "errors": 0,
+      "warnings": 0
+    },
+    {
+      "name": "layouts",
+      "status": 0,
+      "ms": 36250,
+      "passed": true,
+      "errors": 0,
+      "warnings": 0
+    },
+    {
+      "name": "soak",
+      "status": 0,
+      "ms": 63503,
+      "passed": true,
+      "errors": 0,
+      "warnings": 0
+    },
+    {
+      "name": "resources",
+      "status": 0,
+      "ms": 38269,
+      "passed": true,
+      "errors": 0,
+      "warnings": 0
+    }
+  ],
+  "passed": true,
+  "durationMs": 499237
+}

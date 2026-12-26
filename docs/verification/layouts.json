@@ -1,0 +1,1159 @@
+{
+  "version": "159.0.8154.110",
+  "gpu": "ANGLE (AMD, AMD Radeon RX 7900 XT (0x0000744C) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "dims": [
+    [
+      800,
+      600
+    ],
+    [
+      960,
+      540
+    ],
+    [
+      1024,
+      768
+    ],
+    [
+      1280,
+      720
+    ],
+    [
+      1920,
+      1080
+    ],
+    [
+      2560,
+      1080
+    ],
+    [
+      1366,
+      768
+    ]
+  ],
+  "screens": [
+    {
+      "name": "menu",
+      "rows": [
+        {
+          "viewport": {
+            "x": 800,
+            "y": 600
+          },
+          "issues": [],
+          "dialogs": []
+        },
+        {
+          "viewport": {
+            "x": 960,
+            "y": 540
+          },
+          "issues": [],
+          "dialogs": []
+        },
+        {
+          "viewport": {
+            "x": 1024,
+            "y": 768
+          },
+          "issues": [],
+          "dialogs": []
+        },
+        {
+          "viewport": {
+            "x": 1280,
+            "y": 720
+          },
+          "issues": [],
+          "dialogs": []
+        },
+        {
+          "viewport": {
+            "x": 1920,
+            "y": 1080
+          },
+          "issues": [],
+          "dialogs": []
+        },
+        {
+          "viewport": {
+            "x": 2560,
+            "y": 1080
+          },
+          "issues": [],
+          "dialogs": []
+        },
+        {
+          "viewport": {
+            "x": 1366,
+            "y": 768
+          },
+          "issues": [],
+          "dialogs": []
+        }
+      ]
+    },
+    {
+      "name": "backups",
+      "rows": [
+        {
+          "viewport": {
+            "x": 800,
+            "y": 600
+          },
+          "issues": [],
+          "dialogs": [
+            {
+              "node": "dialog backup-dialog",
+              "scrollX": 0,
+              "scrollY": 0
+            }
+          ]
+        },
+        {
+          "viewport": {
+            "x": 960,
+            "y": 540
+          },
+          "issues": [],
+          "dialogs": [
+            {
+              "node": "dialog backup-dialog",
+              "scrollX": 0,
+              "scrollY": 0
+            }
+          ]
+        },
+        {
+          "viewport": {
+            "x": 1024,
+            "y": 768
+          },
+          "issues": [],
+          "dialogs": [
+            {
+              "node": "dialog backup-dialog",
+              "scrollX": 0,
+              "scrollY": 0
+            }
+          ]
+        },
+        {
+          "viewport": {
+            "x": 1280,
+            "y": 720
+          },
+          "issues": [],
+          "dialogs": [
+            {
+              "node": "dialog backup-dialog",
+              "scrollX": 0,
+              "scrollY": 0
+            }
+          ]
+        },
+        {
+          "viewport": {
+            "x": 1920,
+            "y": 1080
+          },
+          "issues": [],
+          "dialogs": [
+            {
+              "node": "dialog backup-dialog",
+              "scrollX": 0,
+              "scrollY": 0
+            }
+          ]
+        },
+        {
+          "viewport": {
+            "x": 2560,
+            "y": 1080
+          },
+          "issues": [],
+          "dialogs": [
+            {
+              "node": "dialog backup-dialog",
+              "scrollX": 0,
+              "scrollY": 0
+            }
+          ]
+        },
+        {
+          "viewport": {
+            "x": 1366,
+            "y": 768
+          },
+          "issues": [],
+          "dialogs": [
+            {
+              "node": "dialog backup-dialog",
+              "scrollX": 0,
+              "scrollY": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "garage",
+      "rows": [
+        {
+          "viewport": {
+            "x": 800,
+            "y": 600
+          },
+          "issues": [],
+          "dialogs": [
+            {
+              "node": "base-content",
+              "scrollX": 0,
+              "scrollY": 0
+            }
+          ]
+        },
+        {
+          "viewport": {
+            "x": 960,
+            "y": 540
+          },
+          "issues": [],
+          "dialogs": [
+            {
+              "node": "base-content",
+              "scrollX": 0,
+              "scrollY": 0
+            }
+          ]
+        },
+        {
+          "viewport": {
+            "x": 1024,
+            "y": 768
+          },
+          "issues": [],
+          "dialogs": [
+            {
+              "node": "base-content",
+              "scrollX": 0,
+              "scrollY": 0
+            }
+          ]
+        },
+        {
+          "viewport": {
+            "x": 1280,
+            "y": 720
+          },
+          "issues": [],
+          "dialogs": [
+            {
+              "node": "base-content",
+              "scrollX": 0,
+              "scrollY": 0
+            }
+          ]
+        },
+        {
+          "viewport": {
+            "x": 1920,
+            "y": 1080
+          },
+          "issues": [],
+          "dialogs": [
+            {
+              "node": "base-content",
+              "scrollX": 0,
+              "scrollY": 0
+            }
+          ]
+        },
+        {
+          "viewport": {
+            "x": 2560,
+            "y": 1080
+          },
+          "issues": [],
+          "dialogs": [
+            {
+              "node": "base-content",
+              "scrollX": 0,
+              "scrollY": 0
+            }
+          ]
+        },
+        {
+          "viewport": {
+            "x": 1366,
+            "y": 768
+          },
+          "issues": [],
+          "dialogs": [
+            {
+              "node": "base-content",
+              "scrollX": 0,
+              "scrollY": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "tune",
+      "rows": [
+        {
+          "viewport": {
+            "x": 800,
+            "y": 600
+          },
+          "issues": [],
+          "dialogs": [
+            {
+              "node": "base-content",
+              "scrollX": 0,
+              "scrollY": 0
+            },
+            {
+              "node": "assembly",
+              "scrollX": 0,
+              "scrollY": 0
+            }
+          ]
+        },
+        {
+          "viewport": {
+            "x": 960,
+            "y": 540
+          },
+          "issues": [],
+          "dialogs": [
+            {
+              "node": "base-content",
+              "scrollX": 0,
+              "scrollY": 0
+            },
+            {
+              "node": "assembly",
+              "scrollX": 0,
+              "scrollY": 0
+            }
+          ]
+        },
+        {
+          "viewport": {
+            "x": 1024,
+            "y": 768
+          },
+          "issues": [],
+          "dialogs": [
+            {
+              "node": "base-content",
+              "scrollX": 0,
+              "scrollY": 0
+            },
+            {
+              "node": "assembly",
+              "scrollX": 0,
+              "scrollY": 0
+            }
+          ]
+        },
+        {
+          "viewport": {
+            "x": 1280,
+            "y": 720
+          },
+          "issues": [],
+          "dialogs": [
+            {
+              "node": "base-content",
+              "scrollX": 0,
+              "scrollY": 0
+            },
+            {
+              "node": "assembly",
+              "scrollX": 0,
+              "scrollY": 0
+            }
+          ]
+        },
+        {
+          "viewport": {
+            "x": 1920,
+            "y": 1080
+          },
+          "issues": [],
+          "dialogs": [
+            {
+              "node": "base-content",
+              "scrollX": 0,
+              "scrollY": 0
+            },
+            {
+              "node": "assembly",
+              "scrollX": 0,
+              "scrollY": 0
+            }
+          ]
+        },
+        {
+          "viewport": {
+            "x": 2560,
+            "y": 1080
+          },
+          "issues": [],
+          "dialogs": [
+            {
+              "node": "base-content",
+              "scrollX": 0,
+              "scrollY": 0
+            },
+            {
+              "node": "assembly",
+              "scrollX": 0,
+              "scrollY": 0
+            }
+          ]
+        },
+        {
+          "viewport": {
+            "x": 1366,
+            "y": 768
+          },
+          "issues": [],
+          "dialogs": [
+            {
+              "node": "base-content",
+              "scrollX": 0,
+              "scrollY": 0
+            },
+            {
+              "node": "assembly",
+              "scrollX": 0,
+              "scrollY": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "tasks",
+      "rows": [
+        {
+          "viewport": {
+            "x": 800,
+            "y": 600
+          },
+          "issues": [],
+          "dialogs": [
+            {
+              "node": "base-content",
+              "scrollX": 0,
+              "scrollY": 55
+            }
+          ]
+        },
+        {
+          "viewport": {
+            "x": 960,
+            "y": 540
+          },
+          "issues": [],
+          "dialogs": [
+            {
+              "node": "base-content",
+              "scrollX": 0,
+              "scrollY": 115
+            }
+          ]
+        },
+        {
+          "viewport": {
+            "x": 1024,
+            "y": 768
+          },
+          "issues": [],
+          "dialogs": [
+            {
+              "node": "base-content",
+              "scrollX": 0,
+              "scrollY": 0
+            }
+          ]
+        },
+        {
+          "viewport": {
+            "x": 1280,
+            "y": 720
+          },
+          "issues": [],
+          "dialogs": [
+            {
+              "node": "base-content",
+              "scrollX": 0,
+              "scrollY": 0
+            }
+          ]
+        },
+        {
+          "viewport": {
+            "x": 1920,
+            "y": 1080
+          },
+          "issues": [],
+          "dialogs": [
+            {
+              "node": "base-content",
+              "scrollX": 0,
+              "scrollY": 0
+            }
+          ]
+        },
+        {
+          "viewport": {
+            "x": 2560,
+            "y": 1080
+          },
+          "issues": [],
+          "dialogs": [
+            {
+              "node": "base-content",
+              "scrollX": 0,
+              "scrollY": 0
+            }
+          ]
+        },
+        {
+          "viewport": {
+            "x": 1366,
+            "y": 768
+          },
+          "issues": [],
+          "dialogs": [
+            {
+              "node": "base-content",
+              "scrollX": 0,
+              "scrollY": 26
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "brief",
+      "rows": [
+        {
+          "viewport": {
+            "x": 800,
+            "y": 600
+          },
+          "issues": [],
+          "dialogs": [
+            {
+              "node": "base-content",
+              "scrollX": 0,
+              "scrollY": 0
+            }
+          ]
+        },
+        {
+          "viewport": {
+            "x": 960,
+            "y": 540
+          },
+          "issues": [],
+          "dialogs": [
+            {
+              "node": "base-content",
+              "scrollX": 0,
+              "scrollY": 40
+            }
+          ]
+        },
+        {
+          "viewport": {
+            "x": 1024,
+            "y": 768
+          },
+          "issues": [],
+          "dialogs": [
+            {
+              "node": "base-content",
+              "scrollX": 0,
+              "scrollY": 0
+            }
+          ]
+        },
+        {
+          "viewport": {
+            "x": 1280,
+            "y": 720
+          },
+          "issues": [],
+          "dialogs": [
+            {
+              "node": "base-content",
+              "scrollX": 0,
+              "scrollY": 0
+            }
+          ]
+        },
+        {
+          "viewport": {
+            "x": 1920,
+            "y": 1080
+          },
+          "issues": [],
+          "dialogs": [
+            {
+              "node": "base-content",
+              "scrollX": 0,
+              "scrollY": 0
+            }
+          ]
+        },
+        {
+          "viewport": {
+            "x": 2560,
+            "y": 1080
+          },
+          "issues": [],
+          "dialogs": [
+            {
+              "node": "base-content",
+              "scrollX": 0,
+              "scrollY": 0
+            }
+          ]
+        },
+        {
+          "viewport": {
+            "x": 1366,
+            "y": 768
+          },
+          "issues": [],
+          "dialogs": [
+            {
+              "node": "base-content",
+              "scrollX": 0,
+              "scrollY": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "hud",
+      "rows": [
+        {
+          "viewport": {
+            "x": 800,
+            "y": 600
+          },
+          "issues": [],
+          "dialogs": []
+        },
+        {
+          "viewport": {
+            "x": 960,
+            "y": 540
+          },
+          "issues": [],
+          "dialogs": []
+        },
+        {
+          "viewport": {
+            "x": 1024,
+            "y": 768
+          },
+          "issues": [],
+          "dialogs": []
+        },
+        {
+          "viewport": {
+            "x": 1280,
+            "y": 720
+          },
+          "issues": [],
+          "dialogs": []
+        },
+        {
+          "viewport": {
+            "x": 1920,
+            "y": 1080
+          },
+          "issues": [],
+          "dialogs": []
+        },
+        {
+          "viewport": {
+            "x": 2560,
+            "y": 1080
+          },
+          "issues": [],
+          "dialogs": []
+        },
+        {
+          "viewport": {
+            "x": 1366,
+            "y": 768
+          },
+          "issues": [],
+          "dialogs": []
+        }
+      ]
+    },
+    {
+      "name": "workshop",
+      "rows": [
+        {
+          "viewport": {
+            "x": 800,
+            "y": 600
+          },
+          "issues": [],
+          "dialogs": [
+            {
+              "node": "assembly",
+              "scrollX": 0,
+              "scrollY": 0
+            }
+          ]
+        },
+        {
+          "viewport": {
+            "x": 960,
+            "y": 540
+          },
+          "issues": [],
+          "dialogs": [
+            {
+              "node": "assembly",
+              "scrollX": 0,
+              "scrollY": 0
+            }
+          ]
+        },
+        {
+          "viewport": {
+            "x": 1024,
+            "y": 768
+          },
+          "issues": [],
+          "dialogs": [
+            {
+              "node": "assembly",
+              "scrollX": 0,
+              "scrollY": 0
+            }
+          ]
+        },
+        {
+          "viewport": {
+            "x": 1280,
+            "y": 720
+          },
+          "issues": [],
+          "dialogs": [
+            {
+              "node": "assembly",
+              "scrollX": 0,
+              "scrollY": 0
+            }
+          ]
+        },
+        {
+          "viewport": {
+            "x": 1920,
+            "y": 1080
+          },
+          "issues": [],
+          "dialogs": [
+            {
+              "node": "assembly",
+              "scrollX": 0,
+              "scrollY": 0
+            }
+          ]
+        },
+        {
+          "viewport": {
+            "x": 2560,
+            "y": 1080
+          },
+          "issues": [],
+          "dialogs": [
+            {
+              "node": "assembly",
+              "scrollX": 0,
+              "scrollY": 0
+            }
+          ]
+        },
+        {
+          "viewport": {
+            "x": 1366,
+            "y": 768
+          },
+          "issues": [],
+          "dialogs": [
+            {
+              "node": "assembly",
+              "scrollX": 0,
+              "scrollY": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "map",
+      "rows": [
+        {
+          "viewport": {
+            "x": 800,
+            "y": 600
+          },
+          "issues": [],
+          "dialogs": [
+            {
+              "node": "dialog field-map",
+              "scrollX": 0,
+              "scrollY": 0
+            },
+            {
+              "node": "map-notes",
+              "scrollX": 0,
+              "scrollY": 0
+            }
+          ]
+        },
+        {
+          "viewport": {
+            "x": 960,
+            "y": 540
+          },
+          "issues": [],
+          "dialogs": [
+            {
+              "node": "dialog field-map",
+              "scrollX": 0,
+              "scrollY": 0
+            },
+            {
+              "node": "map-notes",
+              "scrollX": 0,
+              "scrollY": 0
+            }
+          ]
+        },
+        {
+          "viewport": {
+            "x": 1024,
+            "y": 768
+          },
+          "issues": [],
+          "dialogs": [
+            {
+              "node": "dialog field-map",
+              "scrollX": 0,
+              "scrollY": 0
+            },
+            {
+              "node": "map-notes",
+              "scrollX": 0,
+              "scrollY": 0
+            }
+          ]
+        },
+        {
+          "viewport": {
+            "x": 1280,
+            "y": 720
+          },
+          "issues": [],
+          "dialogs": [
+            {
+              "node": "dialog field-map",
+              "scrollX": 0,
+              "scrollY": 0
+            },
+            {
+              "node": "map-notes",
+              "scrollX": 0,
+              "scrollY": 0
+            }
+          ]
+        },
+        {
+          "viewport": {
+            "x": 1920,
+            "y": 1080
+          },
+          "issues": [],
+          "dialogs": [
+            {
+              "node": "dialog field-map",
+              "scrollX": 0,
+              "scrollY": 0
+            },
+            {
+              "node": "map-notes",
+              "scrollX": 0,
+              "scrollY": 0
+            }
+          ]
+        },
+        {
+          "viewport": {
+            "x": 2560,
+            "y": 1080
+          },
+          "issues": [],
+          "dialogs": [
+            {
+              "node": "dialog field-map",
+              "scrollX": 0,
+              "scrollY": 0
+            },
+            {
+              "node": "map-notes",
+              "scrollX": 0,
+              "scrollY": 0
+            }
+          ]
+        },
+        {
+          "viewport": {
+            "x": 1366,
+            "y": 768
+          },
+          "issues": [],
+          "dialogs": [
+            {
+              "node": "dialog field-map",
+              "scrollX": 0,
+              "scrollY": 0
+            },
+            {
+              "node": "map-notes",
+              "scrollX": 0,
+              "scrollY": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "inventory",
+      "rows": [
+        {
+          "viewport": {
+            "x": 800,
+            "y": 600
+          },
+          "issues": [],
+          "dialogs": [
+            {
+              "node": "dialog loot-dialog",
+              "scrollX": 0,
+              "scrollY": 0
+            }
+          ]
+        },
+        {
+          "viewport": {
+            "x": 960,
+            "y": 540
+          },
+          "issues": [],
+          "dialogs": [
+            {
+              "node": "dialog loot-dialog",
+              "scrollX": 0,
+              "scrollY": 0
+            }
+          ]
+        },
+        {
+          "viewport": {
+            "x": 1024,
+            "y": 768
+          },
+          "issues": [],
+          "dialogs": [
+            {
+              "node": "dialog loot-dialog",
+              "scrollX": 0,
+              "scrollY": 0
+            }
+          ]
+        },
+        {
+          "viewport": {
+            "x": 1280,
+            "y": 720
+          },
+          "issues": [],
+          "dialogs": [
+            {
+              "node": "dialog loot-dialog",
+              "scrollX": 0,
+              "scrollY": 0
+            }
+          ]
+        },
+        {
+          "viewport": {
+            "x": 1920,
+            "y": 1080
+          },
+          "issues": [],
+          "dialogs": [
+            {
+              "node": "dialog loot-dialog",
+              "scrollX": 0,
+              "scrollY": 0
+            }
+          ]
+        },
+        {
+          "viewport": {
+            "x": 2560,
+            "y": 1080
+          },
+          "issues": [],
+          "dialogs": [
+            {
+              "node": "dialog loot-dialog",
+              "scrollX": 0,
+              "scrollY": 0
+            }
+          ]
+        },
+        {
+          "viewport": {
+            "x": 1366,
+            "y": 768
+          },
+          "issues": [],
+          "dialogs": [
+            {
+              "node": "dialog loot-dialog",
+              "scrollX": 0,
+              "scrollY": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "failure",
+      "rows": [
+        {
+          "viewport": {
+            "x": 800,
+            "y": 600
+          },
+          "issues": [],
+          "dialogs": [
+            {
+              "node": "dialog report-dialog failure-report",
+              "scrollX": 0,
+              "scrollY": 0
+            }
+          ]
+        },
+        {
+          "viewport": {
+            "x": 960,
+            "y": 540
+          },
+          "issues": [],
+          "dialogs": [
+            {
+              "node": "dialog report-dialog failure-report",
+              "scrollX": 0,
+              "scrollY": 0
+            }
+          ]
+        },
+        {
+          "viewport": {
+            "x": 1024,
+            "y": 768
+          },
+          "issues": [],
+          "dialogs": [
+            {
+              "node": "dialog report-dialog failure-report",
+              "scrollX": 0,
+              "scrollY": 0
+            }
+          ]
+        },
+        {
+          "viewport": {
+            "x": 1280,
+            "y": 720
+          },
+          "issues": [],
+          "dialogs": [
+            {
+              "node": "dialog report-dialog failure-report",
+              "scrollX": 0,
+              "scrollY": 0
+            }
+          ]
+        },
+        {
+          "viewport": {
+            "x": 1920,
+            "y": 1080
+          },
+          "issues": [],
+          "dialogs": [
+            {
+              "node": "dialog report-dialog failure-report",
+              "scrollX": 0,
+              "scrollY": 0
+            }
+          ]
+        },
+        {
+          "viewport": {
+            "x": 2560,
+            "y": 1080
+          },
+          "issues": [],
+          "dialogs": [
+            {
+              "node": "dialog report-dialog failure-report",
+              "scrollX": 0,
+              "scrollY": 0
+            }
+          ]
+        },
+        {
+          "viewport": {
+            "x": 1366,
+            "y": 768
+          },
+          "issues": [],
+          "dialogs": [
+            {
+              "node": "dialog report-dialog failure-report",
+              "scrollX": 0,
+              "scrollY": 0
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "issues": [],
+  "errors": [],
+  "warnings": [],
+  "passed": true
+}

@@ -1,0 +1,38 @@
+{
+  "name": "iron-exclusion",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "check": "tsc --noEmit",
+    "build": "npm run check && vite build && node scripts/verify-build.mjs",
+    "test": "tsx --test src/tests/*.test.ts",
+    "test:browser": "node scripts/acceptance.mjs",
+    "test:assembly": "node scripts/assembly.mjs",
+    "test:combat": "node scripts/combat-browser.mjs",
+    "test:interactions": "node scripts/interactions.mjs",
+    "test:soak": "node scripts/soak.mjs",
+    "test:layouts": "node scripts/layouts.mjs",
+    "test:landmarks": "node --import tsx scripts/landmarks.mjs",
+    "test:resources": "node scripts/resources.mjs",
+    "test:airlift": "node scripts/airlift.mjs",
+    "test:scenarios": "node --import tsx scripts/scenarios.mjs",
+    "test:backups": "node scripts/backups.mjs",
+    "test:stress": "node --import tsx scripts/stress.mjs",
+    "test:career": "node --import tsx scripts/career.mjs",
+    "test:world": "node --import tsx scripts/world-audit.mjs",
+    "test:all": "npm run build && node scripts/regression.mjs"
+  },
+  "dependencies": {
+    "three": "0.180.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.1",
+    "@types/three": "0.180.0",
+    "playwright-core": "^1.56.1",
+    "tsx": "^4.20.6",
+    "typescript": "~5.9.3",
+    "vite": "^7.3.1"
+  }
+}

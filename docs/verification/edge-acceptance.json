@@ -1,0 +1,94 @@
+{
+  "version": "159.0.4402.78",
+  "url": "file:///workspace/dist/index.html",
+  "steps": [
+    {
+      "ms": 952,
+      "message": "offline file menu started",
+      "gpu": "ANGLE (AMD, AMD Radeon RX 7900 XT (0x0000744C) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+    },
+    {
+      "ms": 6290,
+      "message": "new career, garage, deployment",
+      "seed": "716042",
+      "pointerLock": true
+    },
+    {
+      "ms": 10672,
+      "message": "drove with W, looted and opened inventory",
+      "approach": "E\n搜查 野外补给箱\n5 m",
+      "z": 302.267,
+      "load": "9 / 52",
+      "value": "307"
+    },
+    {
+      "ms": 22594,
+      "message": "entered a marked exit, held position and recovered cargo",
+      "seconds": 13.916666666666938,
+      "credits": 2085,
+      "stock": [
+        {
+          "id": "tag",
+          "qty": 1
+        },
+        {
+          "id": "copper",
+          "qty": 2
+        },
+        {
+          "id": "cell",
+          "qty": 1
+        },
+        {
+          "id": "bolt",
+          "qty": 2
+        }
+      ],
+      "tasks": [
+        "T11",
+        "T21"
+      ]
+    },
+    {
+      "ms": 25012,
+      "message": "sold all six items, purchased and installed drive",
+      "afterSale": 2392,
+      "credits": 1672
+    },
+    {
+      "ms": 25792,
+      "message": "reload preserved warehouse, balance, tasks and equipped stats"
+    },
+    {
+      "ms": 31070,
+      "message": "confirmed failed sortie, returned to base and started again"
+    },
+    {
+      "ms": 34062,
+      "message": "resumed active raid after save, exit and reload"
+    }
+  ],
+  "images": [
+    "01-menu",
+    "02-garage",
+    "03-deploy",
+    "04-entry",
+    "05-search",
+    "06-bag",
+    "07-map",
+    "08-extract",
+    "09-results",
+    "10-warehouse",
+    "11-shop",
+    "12-tune",
+    "13-tasks",
+    "14-service",
+    "15-pause",
+    "16-failure"
+  ],
+  "gpu": "ANGLE (AMD, AMD Radeon RX 7900 XT (0x0000744C) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "passed": true,
+  "durationMs": 34062,
+  "errors": [],
+  "warnings": []
+}

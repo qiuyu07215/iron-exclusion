@@ -1,0 +1,60 @@
+.loot-dialog{width:min(71.3rem,96vw);padding:1.65rem 2rem}
+.loot-dialog .dialog-head{margin-bottom:1.12rem}
+.inventory-pair{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem}
+.stash{display:flex;flex-direction:column;min-width:0}
+.stash .subhead{padding:.16rem 0 1.05rem}
+.slots{display:grid;grid-template-columns:repeat(var(--cols,4),minmax(0,1fr));gap:.46rem;align-content:start}
+.stash .slots{overflow:auto;height:clamp(16.5rem,35.32vh,26rem);min-height:0;padding:.05rem}
+.slot{position:relative;display:flex;flex-direction:column;min-width:0;gap:.34rem;justify-content:center;align-items:center;min-height:clamp(5rem,10.95vh,7.8rem);background:#1e2c33;border:1px solid #52636b70;color:var(--rarity);overflow:hidden}
+.slot:not(.blank){border-bottom:2px solid var(--rarity);background:radial-gradient(ellipse at 50% 0%,color-mix(in srgb,var(--rarity) 21%,#12212b),#152026 99%)}
+.slot.blank{background:#0b141939;border-color:#a7c3d01c}
+.slot.blank:after{content:"+";font:400 1.19rem var(--mono);color:#a6c7d027}
+.slot .rarity-tick{position:absolute;left:.41rem;top:.41rem;width:.29rem;height:.29rem;background:currentColor}
+.item-svg{height:2.68rem;width:2.68rem;flex-shrink:0}
+.slot .item-svg{height:clamp(1.96rem,4.3vh,3.28rem);width:3.08rem}
+.slot:hover:not(.blank),.slot.selected{border-color:currentColor;box-shadow:inset 0 0 0 1px currentColor;filter:brightness(1.22)}
+.slot .qty{position:absolute;right:.38rem;top:.34rem;font:600 .74rem var(--mono);color:#dce6ed}
+.slot-name{color:var(--cream);font-size:.814rem;font-weight:500;white-space:nowrap;max-width:100%;text-overflow:ellipsis;overflow:hidden}
+.empty-drop{display:grid;place-content:center;gap:.66rem;flex:1;text-align:center;background:#08161a73;border:1px dashed #bbc5c850;color:#cbd7d6;padding:.72rem}
+.empty-drop small{letter-spacing:.04em;font-weight:400}
+.stash-foot{display:flex;align-items:center;justify-content:space-between;min-height:4.17rem;margin-top:.55rem}
+.stash-foot>span:not(.currency){font-size:.85rem;color:#a9b7bf}
+.stash-foot button{font-size:.86rem;min-height:2.63rem;padding:0 .95rem}
+.inspect{border-top:1px solid var(--line);display:flex;align-items:center;gap:1.81rem;min-height:5.56rem;margin-top:.63rem;padding:.92rem 0}
+.inspect.empty{justify-content:center;flex-direction:column;gap:.31rem;font-size:.92rem;color:#dae5e6}
+.inspect.empty small{font-size:.78rem;letter-spacing:.03em;color:#a5b6bf}
+.inspect-item{display:flex;align-items:center;gap:1.18rem;min-width:15rem}
+.inspect-item .item-svg,.inspect-item small{color:var(--rarity)}
+.inspect small{display:block;letter-spacing:.02em;font-size:.77rem;margin:.24rem 0}
+.inspect-stat{min-width:5.2rem;padding-bottom:.34rem;margin:0 .37rem}
+.inspect .actions{margin-left:auto}
+.inspect .actions button{font-size:.91rem}
+.loot-dialog .hint-line{padding-top:.44rem;border-top:1px solid var(--line)}
+.warehouse-pane{padding:1.34rem 1.61rem 0}
+.warehouse-pane .slots{max-height:48vh;overflow-y:auto}
+.warehouse-pane .slot{height:max(6.05rem,12.36vh)}
+.warehouse-pane .inspect{margin-top:1.32rem;min-height:6.41rem}
+.zero{min-height:47vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:1rem}
+.zero>div{color:#8da6ae;margin-bottom:.68rem}
+.zero button{margin-top:.77rem}
+@media(max-width:950px){
+ .warehouse-pane .slots{grid-template-columns:repeat(6,minmax(0,1fr))}
+ .inspect{gap:.72rem}.inspect-stat{min-width:4rem}
+ .inspect-item{min-width:13.1rem}
+ .inspect .actions button{padding:0 .87rem}
+ .slot-name{font-size:.769rem}
+ .slot .qty{font-size:.7rem}
+}
+@media(max-width:740px){
+ .warehouse-pane .slots{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .inspect{flex-wrap:wrap;gap:.5rem}.inspect .actions{margin-left:auto}
+ .loot-dialog{padding:1rem}.inventory-pair{gap:.56rem}.stash .slots{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .slot .qty{top:.2rem;right:.17rem}.slot .item-svg{width:2rem}
+ .inspect-item{gap:.51rem}.slot .rarity-tick{width:.23rem;height:.23rem}
+}
+@media(max-width:520px){
+ .stash .slots{grid-template-columns:repeat(2,minmax(0,1fr))}.stash-foot{flex-direction:column;gap:.5rem;align-items:stretch}.stash-foot .currency{justify-content:center}
+ .warehouse-pane{padding:.86rem}.warehouse-pane .slots{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .inspect .actions{width:100%;margin-top:.35rem;justify-content:flex-end}
+ .inspect-item{min-width:10rem}
+}
