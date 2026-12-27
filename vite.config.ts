@@ -30,7 +30,20 @@ function offlinePage(): Plugin {
 
 export default defineConfig({
   base: './',
-  plugins: [offlinePage()],
+  plugins: [
+    {
+      name: 'vite-game-entry',
+      // GitHub Pages serves the raw redirect. Vite needs the source module instead.
+      transformIndexHtml: {
+        order: 'pre',
+        handler(html) {
+          return html.replace(/<script id="static-entry">[\s\S]*?<\/script>/,
+            '<script type="module" src="/src/main.ts"></script>')
+        },
+      },
+    },
+    offlinePage(),
+  ],
   build: {
     target: 'es2022',
     cssCodeSplit: false,

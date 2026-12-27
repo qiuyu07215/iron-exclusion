@@ -1,4 +1,5 @@
 import * as T from 'three'
+import type {Signal} from '../gameplay/combat'
 import { BOTS } from '../config/bots'
 import {marked,echoContact} from '../gameplay/contacts'
 import { VEHICLES } from '../config/vehicles'
@@ -66,6 +67,15 @@ export class Hud {
   private ctx:CanvasRenderingContext2D
   private elapsed=-2
   private staticTick=-2
+  private impact?:{time:number;label:string;color:string}
+  private precision=false
+  signal(e:Signal){
+    if(!e.bot)return
+    const kill=e.type==='collapse',pierce=e.type==='pierce',shield=e.type==='barrier'
+    if(!kill&&!pierce&&!shield&&e.type!=='spark')return
+    const label=pierce?'击毁 · 贯穿':kill?'击毁':shield?(e.bot.shield?'护盾 −'+e.value:'破盾'):'−'+e.value
+    this.impact={time:this.run.elapsed,label,color:kill||pierce?'#ffbd58':shield?'#72ebff':'#fff6da'}
+  }
   private disabled=0
   private feedUntil=0
   private vec=new T.Vector3()
@@ -212,6 +222,12 @@ export class Hud {
         g.fillText(compassLabel[(k/9+8)%8],dx,-12*u)
       }
     }
+    const hull=wrapAngle(p.yaw-yaw)
+    if(Math.abs(hull)>.045){
+      const x=clamp(hull*180/Math.PI*horizontal,-w*.17,w*.17)
+      g.fillStyle='#80f6ef'
+      g.beginPath();g.moveTo(x,7*u);g.lineTo(x-5*u,15*u);g.lineTo(x+5*u,15*u);g.fill()
+    }
     const focus=r.activeHint,relative=wrapAngle(angleTo(p,focus)-yaw)
     const dotX=clamp(relative*180/Math.PI*horizontal,-Math.min(w*.18,225*u),Math.min(w*.18,225*u))
     g.fillStyle=r.marker?'#76e9ff':focus===r.nearest?'#7bffcb':'#ffba51'
@@ -234,13 +250,13 @@ export class Hud {
       const d=Math.ceil(dist(p,box))
       const pos=this.project(box,groundY(box.x,box.z)+(box.kind==='signal'?4.6:2.68),camera,w,h)
       if(!pos.front||!safe(pos.x,pos.y))continue
-      if(!p.scan&&box.kind!=='signal'&&!r.layout.index.clear(p,box,.2))continue
+      if(!p.scan&&box.kind!=='signal'&&!r.combat.nav.index.clear(p,box,.2))continue
       const classify=box.kind==='signal'||!!p.scan||!!p.stats.passive
       const label=classify?CACHE_NAMES[box.kind]+'  '+d+' m':box===r.first?d+' m':''
       this.tag(pos.x,pos.y,label,box.kind==='rare'?'#daa3ff':classify?'#ffc765':'#dcc69c',classify?sz:sz*.86,box.kind==='signal'?'signal':'square')
     }
     for(const b of r.combat.bots){
-      if(!marked(p,b,r.layout.index))continue
+      if(!marked(p,b,r.combat.nav.index))continue
       if(!echoContact(p,b)&&b.id!==p.target&&!b.lockTime)continue
       const spec=BOTS[b.kind]
       const pos=this.project(b,groundY(b.x,b.z)+spec.lift+1.97,camera,w,h)
@@ -265,6 +281,43 @@ export class Hud {
       if(p.hitConfirm){g.beginPath();g.moveTo(8,8);g.lineTo(16,16);g.stroke()}
       g.rotate(Math.PI*.5)
     }
+    const lag=wrapAngle(p.upper-yaw)
+    if(this.precision){
+      g.lineWidth=1.4
+      for(const side of [-1,1]){
+        g.beginPath()
+        g.moveTo(side*40,0);g.lineTo(side*105,0)
+        for(let j=1;j<5;j++){
+          const tick=side*(40+j*13)
+          g.moveTo(tick,-3);g.lineTo(tick,3)
+        }
+        g.stroke()
+      }
+      if(lock&&target){
+        g.font='bold 14px Consolas'
+        g.fillText(Math.round(dist(p,target))+' m',78,21)
+      }
+    }
+    if(p.pulse>0||p.recharge>0){
+      const ready=1-(p.recharge?p.recharge/p.stats.charge:p.pulse/p.stats.cycle)
+      g.strokeStyle='#81f5ee';g.lineWidth=2.6
+      g.beginPath();g.arc(0,0,34,Math.PI*.75,Math.PI*(.75-.5*ready),true);g.stroke()
+    }
+    if(Math.abs(lag)>.015){
+      g.fillStyle='#ffc263'
+      g.beginPath();g.arc(clamp(lag*310,-118,118),10,3.3,0,Math.PI*2);g.fill()
+    }
+    if(this.impact){
+      const age=r.elapsed-this.impact.time
+      if(age<.62){
+        g.save()
+        g.globalAlpha=clamp((.62-age)*5,0,1)
+        g.font='bold 17px "Microsoft YaHei"'
+        g.fillStyle=this.impact.color
+        g.fillText(this.impact.label,0,68-10*age)
+        g.restore()
+      }
+    }
     if(p.hurt>0){
       g.rotate(p.impactAngle-yaw)
       g.strokeStyle='#ff5e45';g.lineWidth=4
@@ -272,14 +325,15 @@ export class Hud {
     }
     g.restore()
   }
-  draw(camera:T.Camera,yaw:number,settings:Settings,force=false){
+  draw(camera:T.Camera,yaw:number,settings:Settings,force=false,precision=false){
+    this.precision=precision
     const t=this.run.elapsed
     if(force||t-this.staticTick>=.08){
       this.staticTick=t
       this.status(yaw)
       this.chart.paint(this.mini,this.run.spec,this.run,true)
     }
-    if(force||t-this.elapsed>=1/50){
+    if(force||t!==this.elapsed){
       this.elapsed=t
       this.overlay(camera,yaw,settings)
     }

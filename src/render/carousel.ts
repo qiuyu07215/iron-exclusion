@@ -94,9 +94,9 @@ export function carousel(rig:Rig,id?:string){
     group.add(upper.mesh(part.metal),upperLight.mesh(part.lit,false,false))
     part.pose=(time,_travel,_turn,kick,pitch)=>{
       pivot.rotation.x=pitch
-      pivot.position.set(0,th*.685+kick*.026,-td*.331+kick*.196)
+      pivot.position.set(0,th*.685+kick*.026,-td*.331+kick*.44)
       flash.material.opacity=.175+Math.sin(time*3)*.047+kick*.85
-      flash.scale.setScalar(1.54+kick*3.3)
+      flash.scale.setScalar(1.54+kick*kick*4.2)
     }
     part.pose(0,0,0,0,.012)
     return part.assemble()

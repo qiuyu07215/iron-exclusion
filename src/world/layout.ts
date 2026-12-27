@@ -6,7 +6,7 @@ import { trailDist } from './trails'
 
 export type PropKind='mill'|'depot'|'tower'|'stack'|'silo'|'cooler'|'flat'|'lab'|'dome'|'radar'|'crane'|'house'|'container'|'pylon'|'wall'|'wreck'|'pine'|'birch'|'rock'|'rail'|'lamp'|'gate'|'arch'|'board'|'station'|'excavator'|'hoist'|'dish'|'hulk'|'dock'|'glass'|'solar'|'heliostat'
 export interface Prop extends Solid {kind:PropKind; w:number;d:number;variant:number}
-export interface Scatter extends Point {y:number; size:number; angle:number; tone:number}
+export interface Scatter extends Point {treeId?:number;y:number; size:number; angle:number; tone:number}
 
 export class Layout {
   readonly index=new Spatial()
@@ -24,6 +24,7 @@ export class Layout {
     const round=['pine','birch','rock','cooler','silo','dome','stack','lamp','pylon','radar','dish','heliostat'].includes(kind)
     const base=kind==='pine'||kind==='birch'?.12:kind==='rock'?.41:kind==='cooler'?.46:.5
     const prop:Prop={kind,x,z,w,d,h,hx:w*base,hz:d*base,y:elevation(x,z),variant,round}
+    if(kind==='pine'||kind==='birch')prop.treeId=this.props.length
     this.props.push(prop)
     this.index.add(prop)
   }

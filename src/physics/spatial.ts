@@ -1,7 +1,7 @@
 import {clamp, dist2, sq, type Point} from '../core/math'
 import { HALF } from '../config/map'
 export interface Solid extends Point {
-  hx:number;hz:number;round:boolean;y:number;h:number
+  hx:number;hz:number;round:boolean;y:number;h:number;treeId?:number
 }
 export function intersects(s:Solid,x:number,z:number,r:number) {
   if(s.round)return sq(x-s.x)+sq(z-s.z)<sq(r+s.hx)
@@ -24,12 +24,19 @@ export function penetration(s:Solid,x:number,z:number,r:number) {
 // Each object is inserted into all overlapped cells. Query stamps avoid allocations per candidate.
 export class Spatial {
   private cells=new Map<number,number[]>()
-  readonly solids:Solid[]=[]
+  readonly solids:Solid[]
+  readonly felled=new Set<number>()
   private stamps:number[]=[]
   private stamp=0
-  constructor(readonly size=18){}
+  // A sortie shares immutable geometry, never destruction state or query stamps.
+  constructor(readonly size=18,private base?:Spatial){
+    this.solids=base?.solids??[]
+    if(base)this.cells=base.cells
+  }
+  fork(){return new Spatial(this.size,this)}
   private index(x:number){return Math.floor(x/this.size)}
   add(s:Solid){
+    if(this.base)throw new Error('Cannot add geometry to a sortie')
     const id=this.solids.push(s)-1
     this.stamps.push(0)
     for(let a=this.index(s.x-s.hx);a<=this.index(s.x+s.hx);a++)
@@ -51,6 +58,7 @@ export class Spatial {
           if(this.stamps[id]===mark)continue
           this.stamps[id]=mark
           const s=this.solids[id]
+          if(s.treeId!==undefined&&this.felled.has(s.treeId))continue
           if(Math.abs(s.x-x)<=r+s.hx&&Math.abs(s.z-z)<=r+s.hz&&visitor(s))return true
         }
       }
@@ -60,7 +68,7 @@ export class Spatial {
     return Math.abs(x)>HALF-r || Math.abs(z)>HALF-r || this.query(x,z,r,s=>intersects(s,x,z,r))
   }
   // Substeps and a second separation pass keep diagonal slides stable in corners.
-  move(p:Point,dx:number,dz:number,r:number){
+  move(p:Point,dx:number,dz:number,r:number,crush?:(s:Solid)=>void){
     const steps=Math.max(1,Math.ceil(Math.hypot(dx,dz)/Math.max(.32,r*.6)))
     const bound=HALF-r
     let hit=false
@@ -71,6 +79,11 @@ export class Spatial {
         let bumped=false
         this.query(p.x,p.z,r,s=>{
           const v=penetration(s,p.x,p.z,r)
+          if(v&&crush&&s.treeId!==undefined){
+            this.felled.add(s.treeId)
+            crush(s)
+            return
+          }
           if(v){p.x+=v.x;p.z+=v.z;hit=bumped=true}
         })
         if(!bumped)break

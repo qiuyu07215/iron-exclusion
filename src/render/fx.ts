@@ -69,6 +69,11 @@ export class Effects {
   signal(evt:Signal){
     const {type,x,y,z}=evt
     if(type==='touchdown')for(let i=0;i<29;i++)this.puff(x,y+.33,z,0xc4a777,'dust',1.92)
+    if(type==='pierce')for(let i=0;i<20;i++)this.puff(x,y,z,0x9efffc,'spark',1.75)
+    if(type==='timber'){
+      for(let i=0;i<17;i++)this.puff(x,y,z,i%2?0xd5a469:0x826044,'chip',1.18)
+      for(let i=0;i<7;i++)this.puff(x,y+.62,z,0xada67d,'dust',1.2)
+    }
     if(type==='wake'){
       for(let i=0;i<7;i++)this.puff(x,y,z,0x645c50,'dust',.8)
       for(let i=0;i<9;i++)this.puff(x,y,z,0xffb66a,'spark',.62)
@@ -171,9 +176,9 @@ export class Effects {
       if(!shot.active||dist2(shot,p)>220*220)continue
       const player=shot.owner<0
       obj.position.set(shot.x,shot.y,shot.z)
-      obj.rotation.set(0,Math.atan2(shot.vx,shot.vz),0)
-      obj.scale.set(.238,.238,.704);obj.updateMatrix()
-      this.shots.setColorAt(this.shots.count,this.color.setHex(player?0xb4ffff:0xffb457))
+      obj.rotation.set(-Math.atan2(shot.vy,Math.hypot(shot.vx,shot.vz)),Math.atan2(shot.vx,shot.vz),0,'YXZ')
+      obj.scale.set(player?.14:.238,player?.14:.238,player?1.64:.704);obj.updateMatrix()
+      this.shots.setColorAt(this.shots.count,this.color.setHex(player?shot.piercing?0xfff5c2:0xb4ffff:0xffb457))
       this.shots.setMatrixAt(this.shots.count++,obj.matrix)
       obj.quaternion.copy(camera.quaternion);obj.scale.setScalar(2.58);obj.updateMatrix()
       this.halos.setColorAt(this.halos.count,this.color.setHex(player?0x21deff:0xff5e26))

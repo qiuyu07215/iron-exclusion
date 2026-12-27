@@ -94,7 +94,11 @@ export class Display {
       this.stage=new Stage(this.engine,garage,h,fit,settings)
     }else this.stage.select(h,fit)
   }
-  draw(time:number,input:Input){
+  signal(event:import('../gameplay/combat').Signal){
+    this.view?.signal(event)
+    this.hud?.signal(event)
+  }
+  draw(time:number,input:Input,alpha=0){
     const {flow,run,settings}=this.session
     const dt=Math.min(.15,(time-this.drawAt)/1000)
     if(this.bench){
@@ -110,8 +114,9 @@ export class Display {
     }
     this.drawAt=time
     if(run&&this.view){
-      this.view.draw(flow.live?dt:0,input.axes(),input.zoom,settings)
-      this.hud?.draw(this.engine.camera,input.yaw,settings,this.dirty)
+      const axes=input.axes()
+      this.view.draw(flow.live?dt:0,axes,input.zoom,settings,flow.live?alpha:0)
+      this.hud?.draw(this.engine.camera,input.yaw,settings,this.dirty,axes.precision)
     }else this.stage?.draw(dt,settings)
     this.dirty=false
   }

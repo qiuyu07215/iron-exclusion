@@ -21,6 +21,7 @@ const cases=[
   ['backups',['scripts/backups.mjs']],
   ['assembly',['scripts/assembly.mjs']],
   ['interactions',['scripts/interactions.mjs']],
+  ['handling',[...typed,'scripts/handling.mjs']],
   ['combat',['scripts/combat-browser.mjs']],
   ['airlift',['scripts/airlift.mjs']],
   ['scenarios',[...typed,'scripts/scenarios.mjs']],

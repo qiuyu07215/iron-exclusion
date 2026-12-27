@@ -36,13 +36,17 @@ class Heap {
 
 // Local A* is used only when a straight path is blocked. Arrays are reused across searches.
 export class Navigation {
-  private walkable=new Uint8Array(N*N)
+  private walkable:Uint8Array
   private prev=new Int32Array(N*N)
   private score=new Float32Array(N*N)
   private visited=new Uint32Array(N*N)
   private closed=new Uint32Array(N*N)
   private stamp=0
-  constructor(readonly index:Spatial){
+  fork(){return new Navigation(this.index.fork(),this.walkable)}
+  constructor(readonly index:Spatial,grid?:Uint8Array){
+    // The conservative grid stays valid as trees fall. Direct paths use live geometry.
+    this.walkable=grid??new Uint8Array(N*N)
+    if(grid)return
     for(let id=0;id<N*N;id++){
       const p=this.point(id)
       this.walkable[id]=Number(!index.blocked(p.x,p.z,CLEARANCE))

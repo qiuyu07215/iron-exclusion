@@ -95,6 +95,7 @@ function validSnapshot(s:Snapshot,p:Profile):boolean{
     s.launch.hull!==p.selected||s.pilot.hull!==p.selected||!bag(s.bag)||
     !Array.isArray(s.boxes)||s.boxes.length<INITIAL_CONTAINERS||s.boxes.length>4096||
     !Array.isArray(s.bots)||s.bots.length!==INITIAL_ROBOTS||
+    (s.felled!==undefined&&(!Array.isArray(s.felled)||s.felled.length>10000||!s.felled.every(Number.isSafeInteger)))||
     !Array.isArray(s.pulse)||s.pulse.length!==RUN.pulsePool||!Array.isArray(s.visited))return false
   s.launch.available=[...p.modules]
   const fit=safeFit(s.fit??s.launch.fit,[...p.modules,...FIELD_MODULES.map(m=>m.id)])
@@ -122,7 +123,7 @@ function validSnapshot(s:Snapshot,p:Profile):boolean{
   if(!s.bots.every((b,i)=>point(b)&&b.id===i&&ROBOTS.includes(b.kind)&&point(b.home)&&point(b.goal)&&point(b.anchor)&&
     finite(b,'age hp shield yaw cooldown boost lost wait jam repath impact lockTime linger tries')&&
     Array.isArray(b.path)&&b.path.every(point)&&['sleep','waking','idle','patrol','alert','chase','attack','return','offline'].includes(b.state)))return false
-  if(!s.pulse.every(a=>a&&typeof a.active==='boolean'&&finite(a,'life owner x y z vx vy vz power')&&
+  if(!s.pulse.every(a=>a&&(a.piercing===undefined||typeof a.piercing==='boolean')&&typeof a.active==='boolean'&&finite(a,'life owner x y z vx vy vz power')&&
     Math.abs(a.vx)<=RUN.pulseSpeed+1&&Math.abs(a.vz)<=RUN.pulseSpeed+1))return false
   if(s.marker)s.marker=point(s.marker)?{x:s.marker.x,z:s.marker.z,name:'导航标记'}:undefined
   s.launch.fit={...p.fit[p.selected]}

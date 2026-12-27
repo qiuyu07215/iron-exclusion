@@ -110,6 +110,11 @@ export function think(b:Robot,player:Point,units:Robot[],nav:Navigation,rng:Rng,
       break
     case 'alert':
       b.yaw=turn(b.yaw,angleTo(b,player),dt*3.6)
+      // Darts start sidestepping on impact, without firing any earlier.
+      if(b.kind==='dart'&&b.impact>0){
+        const pos=offset(b,angleTo(b,player),0,Math.sign(Math.sin(b.id)||1)*spec.speed*dt*.7)
+        nav.index.move(b,pos.x-b.x,pos.z-b.z,spec.radius)
+      }
       if(b.age>=spec.react){b.cooldown=.25;change(b,'chase')}
       break
     case 'chase':

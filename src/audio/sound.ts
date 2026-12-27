@@ -129,7 +129,13 @@ export class Sound {
         this.tone(328,294,1.45,.115,'triangle',.58,pan)
         break
       case 'touchdown':this.tone(107,34,.84,.19,'triangle',0,pan);this.hiss(.69,.19,575);break
+      case 'timber':
+        this.hiss(.18,.43*v,1910);this.tone(172,48,.22,.28*v,'triangle',0,pan)
+        this.hiss(.48,.2*v,520);break
+      case 'pierce':
+        this.tone(510,1970,.19,.15,'triangle',0,pan);this.hiss(.21,.16,6400);break
       case 'emit':
+        this.tone(125,39,.19,.29,'triangle')
         this.tone(780,77,.263,.234,'triangle')
         this.tone(247,46,.38,.254,'sine')
         this.hiss(.146,.23,2650);break

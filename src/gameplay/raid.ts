@@ -25,6 +25,7 @@ export interface Debrief {
 export interface Snapshot {
   launch:Launch;elapsed:number;distance:number;pilot:Pilot;bots:Robot[];boxes:Cache[];bag:Bag;marker?:Marker;fit?:Fitting
   visited:Zone[];opened:number;scans:number;repairs:number;kills:number;scored:number;progress:number
+  felled?:number[]
   pulse:Combat['pool'];rng:number;goods:number;airlift?:Airlift
 }
 export class Raid{
@@ -59,7 +60,7 @@ export class Raid{
     this.fit={...launch.fit}
     this.licensed=[...new Set([...(launch.available??[]),...Object.values(launch.fit)])]
     this.p=pilot(launch.hull,launch.fit,launch.hp,launch.kits)
-    this.combat=new Combat(this.p,bots,nav,new Rng(launch.seed).fork(448))
+    this.combat=new Combat(this.p,bots,nav.fork(),new Rng(launch.seed).fork(448))
     this.goods=new Rng(launch.seed).fork(465)
     this.evac=new Evac(this.spec.ports)
   }
@@ -136,9 +137,9 @@ export class Raid{
     for(const box of this.boxes){
       const d=dist2(box,this.p)
       if(!box.discovered&&d<(this.p.scan>0?this.p.stats.scan:this.p.stats.passive??RUN.viewCacheRadius)**2&&
-        (this.p.scan||this.p.stats.passive||this.layout.index.clear(this.p,box,.2)))box.discovered=true
+        (this.p.scan||this.p.stats.passive||this.combat.nav.index.clear(this.p,box,.2)))box.discovered=true
       if(!box.bag.length||d>this.interactRadius**2||d>=closest)continue
-      if(!this.layout.index.clear(this.p,box,.2))continue
+      if(!this.combat.nav.index.clear(this.p,box,.2))continue
       closest=d;this.nearby=box
     }
     const outcome=this.evac.step(this.p,this.p.hp,this.remaining,dt)
@@ -200,12 +201,13 @@ export class Raid{
   snapshot():Snapshot{
     return structuredClone({launch:this.launch,fit:this.fit,elapsed:this.elapsed,distance:this.travel,pilot:this.p,bots:this.combat.bots,boxes:this.boxes,bag:this.bag,
       marker:this.marker,visited:this.visited,opened:this.opened,scans:this.scans,repairs:this.repairs,kills:this.combat.kills,scored:this.combat.scored,
-      progress:this.evac.progress,pulse:this.combat.pool,rng:this.combat.rng.state,goods:this.goods.state,
+      felled:[...this.combat.nav.index.felled],progress:this.evac.progress,pulse:this.combat.pool,rng:this.combat.rng.state,goods:this.goods.state,
       ...(this.airlift?{airlift:this.airlift}:{})})
   }
   static restore(data:Snapshot,layout:Layout,nav?:Navigation){
     const s=structuredClone(data)
     const raid=new Raid(s.launch,layout,nav)
+    for(const id of s.felled??[])if(layout.props[id]?.treeId===id)raid.combat.nav.index.felled.add(id)
     raid.airlift=s.airlift
     raid.fit={...(s.fit??s.launch.fit)}
     Object.assign(raid.p,s.pilot,{stats:statsFor(s.launch.hull,raid.fit)})

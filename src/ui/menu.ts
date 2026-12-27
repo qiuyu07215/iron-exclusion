@@ -56,7 +56,7 @@ export function menu(profile:Profile|undefined,s:Settings,stored:boolean,fullscr
         </button>`).join('')}
       </nav>
     </div>
-    <div class="title-bottom"><span class="store-state ${stored?'':'warn'}"><i></i>${stored?has?session?'已保存局内进度':'本地存档　/　LV. '+levelOf(profile):'本地单人模式':'仅本次会话'}</span><button class="manage-backup" data-act="backups">${icon('save',15)} 存档管理</button><span>V1.0.0</span></div>
+    <div class="title-bottom"><span class="store-state ${stored?'':'warn'}"><i></i>${stored?has?session?'已保存局内进度':'本地存档　/　LV. '+levelOf(profile):'本地单人模式':'仅本次会话'}</span><button class="manage-backup" data-act="backups">${icon('save',15)} 存档管理</button><span>V1.1.0</span></div>
     <div class="showcase-id"><b>${vehicle.code}</b><span>${vehicle.name}　/　${vehicle.role}</span><i></i></div>
   </section>`
 }
@@ -65,15 +65,15 @@ export function modalHeader(title:string,en:string){
 }
 export function guide(){
   const keys=[
-    ['W / S','前进 / 倒车'],['A / D','车体左转 / 右转'],['空格','制动'],['鼠标移动','观察并转动上部结构'],
-    ['左键','持续发出能量脉冲'],['右键','按住拉近视角'],['滚轮','调节镜头距离'],['C / X','车头视角 / 向后看'],
+    ['W / S','前进 / 倒车'],['A / D','车体左转 / 右转'],['空格','制动'],['鼠标移动','独立观察 / 转动炮塔'],
+    ['左键','持续发出能量脉冲'],['右键','瞄准（设置中可选按住或单击）'],['滚轮','调节镜头距离'],['C / X','车头视角 / 向后看'],
     ['R','主动充能'],['F','扫描资源和机械单位，短暂增强护盾'],['Q','使用修复组件'],['E','搜查 / 全部拾取'],
     ['Tab','背包，可拖动与丢弃'],['M','地图，点击设置标记'],['G','现场改装，试装或换件'],['Esc / F1','暂停或返回 / 操作说明']
   ]
   return `<section class="dialog guide-dialog">${modalHeader('操作说明','FIELD MANUAL　/　17')}
     <div class="guide-intro">
       <article><b>01　搜集</b><p>沿公路驶向前方补给箱。靠近按 E 搜查，再按 E 拾取。双击或拖动可转移一组。</p></article>
-      <article><b>02　探索</b><p>开箱可能惊醒休眠机。按 F 扫描，蓝点代表休眠机。对准目标按住左键，Q 恢复耐久。</p></article>
+      <article><b>02　探索</b><p>开箱可能惊醒休眠机。按 F 扫描，蓝点代表休眠机。瞄准时击毁目标，脉冲可穿透一次。Q 恢复耐久。</p></article>
       <article><b>03　撤离</b><p>在 ${RUN.duration/60} 分钟内进入绿色撤离区，停留 ${RUN.extractSeconds} 秒。首局可按 S 倒车返回南线接驳站。</p></article>
     </div>
     <div class="bindings">${keys.map(([k,v])=>`<div><kbd>${k}</kbd><span>${v}</span></div>`).join('')}</div>
@@ -89,6 +89,7 @@ export function settings(s:Settings){
     ${modalHeader('游戏设置','PREFERENCES')}
     ${slider('volume','主音量',0,100)}
     ${slider('sensitivity','鼠标灵敏度',5,100)}
+    <div class="setting-row"><span>右键瞄准</span><div class="segment">${['hold','toggle'].map(mode=>`<button data-act="aim-mode" data-id="${mode}" aria-pressed="${s.aimMode===mode}" class="${s.aimMode===mode?'picked':''}">${mode==='hold'?'按住瞄准':'单击切换'}</button>`).join('')}</div></div>
     ${slider('fov','驾驶视野',45,85,'°')}
     <div class="setting-row"><span>画质等级</span><div class="segment">${['流畅','均衡','精细'].map((name,i)=>`<button data-act="quality" data-id="${i}" class="${s.quality===i?'picked':''}">${name}</button>`).join('')}</div></div>
     ${toggle('shadows','实时阴影')}
@@ -113,7 +114,7 @@ export function backups(p:Profile|undefined){
 }
 export function credits(){
   return `<section class="dialog credits-dialog">${modalHeader('制作信息','PRODUCTION')}
-    <div class="credit-brand">${symbol()}<div><b>钢铁禁区</b><small>IRON EXCLUSION　/　1.0.0</small></div></div>
+    <div class="credit-brand">${symbol()}<div><b>钢铁禁区</b><small>IRON EXCLUSION　/　1.1.0</small></div></div>
     <p>一款单人载具探索与撤离游戏。你在第 17 区驾驶回收载具，寻找工业遗物，拾取失联站点的信号。</p>
     <div class="credit-row"><span>设计与开发</span><b>Codex</b></div>
     <div class="credit-row"><span>场景与模型</span><b>Three.js · 程序化几何与材质</b></div>

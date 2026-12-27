@@ -86,12 +86,13 @@ function buildScenery(root:T.Group,layout:Layout) {
   const mat=new T.MeshStandardMaterial({vertexColors:true,roughness:.8,metalness:.2,map:weatheredTexture(.87)})
   const foliage=new T.MeshLambertMaterial({vertexColors:true,flatShading:true})
   const blocks=new Map<string,Batch>()
+  const trees=new Map<number,{mesh:T.InstancedMesh;slot:number}>()
   const forests:Scatter[][]=Array.from({length:4},()=>[])
   const details:T.Object3D[]=[],stands:T.InstancedMesh[]=[]
   for(const p of layout.props){
     if(p.kind==='pine'||p.kind==='birch'||p.kind==='rock'){
       const index=p.kind==='pine'?p.variant%2:p.kind==='birch'?2:3
-      forests[index].push({x:p.x,y:p.y-.08,z:p.z,size:p.kind==='rock'?p.w:p.h,angle:p.variant*1.11,tone:(p.variant+.4)*.12})
+      forests[index].push({treeId:p.treeId,x:p.x,y:p.y-.08,z:p.z,size:p.kind==='rock'?p.w:p.h,angle:p.variant*1.11,tone:(p.variant+.4)*.12})
     } else {
       const k=Math.floor((p.x+480)/120)+','+Math.floor((p.z+480)/120)
       let b=blocks.get(k)
@@ -127,6 +128,7 @@ function buildScenery(root:T.Group,layout:Layout) {
     for(const pts of bins(list,185)){
       const mesh=instances(geos[i],foliage,pts,true)
       root.add(mesh);stands.push(mesh)
+      pts.forEach((pt,slot)=>{if(pt.treeId!==undefined)trees.set(pt.treeId,{mesh,slot})})
     }
   }
   for(const [list,geo] of [[layout.patches,grassPatch()],[layout.rubble,stones()]] as const){
@@ -136,7 +138,7 @@ function buildScenery(root:T.Group,layout:Layout) {
       root.add(mesh);details.push(mesh)
     }
   }
-  return {chunks,details,stands}
+  return {chunks,details,stands,trees}
 }
 // Only the fixed map is shared by consecutive sorties. No raid objects belong here.
 export class TerrainView {
@@ -144,6 +146,45 @@ export class TerrainView {
   readonly peaks=mountains(HALF+201,-11,1.22,true)
   private readonly scenery:ReturnType<typeof buildScenery>
   private readonly water=river()
+  private originals=new Map<number,T.Matrix4>()
+  private falling=new Map<number,{start:number;axis:T.Vector3}>()
+  private transform=new T.Matrix4()
+  private pivot=new T.Vector3()
+  private put(id:number,m:T.Matrix4){
+    const {mesh,slot}=this.scenery.trees.get(id)!
+    mesh.setMatrixAt(slot,m)
+    mesh.instanceMatrix.needsUpdate=true
+  }
+  resetTrees(felled:ReadonlySet<number>){
+    for(const [id,m] of this.originals)this.put(id,m)
+    this.originals.clear()
+    this.falling.clear()
+    for(const id of felled)this.fell(id)
+  }
+  fell(id:number,start?:number,yaw=0){
+    const tree=this.scenery.trees.get(id)
+    if(!tree||this.originals.has(id))return
+    const original=new T.Matrix4()
+    tree.mesh.getMatrixAt(tree.slot,original)
+    this.originals.set(id,original)
+    if(start===undefined)this.put(id,this.transform.makeScale(0,0,0))
+    else this.falling.set(id,{start,axis:new T.Vector3(-Math.cos(yaw),0,-Math.sin(yaw))})
+  }
+  private animateTrees(time:number){
+    for(const [id,{start,axis}] of this.falling){
+      const t=Math.min(1,(time-start)/.68)
+      if(t===1){
+        this.put(id,this.transform.makeScale(0,0,0))
+        this.falling.delete(id)
+        continue
+      }
+      const original=this.originals.get(id)!
+      this.pivot.setFromMatrixPosition(original)
+      const angle=Math.min(1,t*(1.05+.85*t))*Math.PI*.49
+      this.pivot.y-=Math.max(0,t-.59)**2*35
+      this.put(id,this.transform.makeRotationAxis(axis,angle).multiply(original).setPosition(this.pivot))
+    }
+  }
   constructor(layout:Layout,readonly compact:boolean){
     this.root.add(this.water.water,this.peaks)
     this.scenery=buildScenery(this.root,layout)
@@ -154,6 +195,7 @@ export class TerrainView {
     prepareShadows(this.root)
   }
   update(pos:T.Vector3,time:number,settings:Settings) {
+    this.animateTrees(time)
     this.water.phase.value=time
     const far=[245,330,430][settings.quality]
     for(const o of this.scenery.chunks){

@@ -86,11 +86,15 @@ export class Game {
     const {settings:s,store}=this.session
     this.sound.setVolume(s.volume)
     this.input.sensitivity=s.sensitivity
+    this.input.aimMode=s.aimMode
     if(save)store.setPrefs(s)
   }
   private paint(){
     const s=this.session,f=this.flow,p=s.profile
-    if(!f.live)this.input.release()
+    if(!f.live){
+      this.input.release()
+      s.run?.combat.cancelTrigger()
+    }
     this.sound.environment(!document.hidden&&!f.top,s.run?.spec.weather,s.run?.p.velocity)
     this.canvas.style.cursor=f.live?'none':'default'
     const scroller=this.app.querySelector('.base-content'),same=scroller?.getAttribute('data-tab')===f.tab
@@ -450,6 +454,9 @@ export class Game {
       case 'toggle':
         if(id==='shadows'||id==='reticle')s.settings[id]=!s.settings[id]
         this.applySettings();this.display.setQuality();this.paint();break
+      case 'aim-mode':
+        s.settings.aimMode=id==='toggle'?'toggle':'hold'
+        this.applySettings();this.paint();break
       case 'quality':
         s.settings.quality=Number(id) as Settings['quality'];this.applySettings();this.display.setQuality();this.paint();break
       case 'defaults':s.settings={...DEFAULTS};this.applySettings();this.display.setQuality();this.paint();break
@@ -502,12 +509,10 @@ export class Game {
   private update(dt:number){
     const r=this.session.run
     if(!r||!this.flow.live)return
-    const axes=this.input.axes(),prev=r.p.yaw
-    const align=!axes.fire&&!axes.precision&&Math.abs(wrapAngle(axes.yaw-prev))<.31
+    const axes=this.input.sample()
     r.step(axes,dt)
-    if(align)this.input.yaw=wrapAngle(this.input.yaw+wrapAngle(r.p.yaw-prev))
     for(const event of r.combat.drain()){
-      this.display.view?.signal(event)
+      this.display.signal(event)
       if(event.type==='phase')this.notice(r.p.stats.breakScan?'蝉蜕屏障展开　·　自动扫描启动':'蝉蜕外壳　·　相位屏障已展开',1800)
       this.sound.effect(event.type,dist(event,r.p),Math.sin(angleTo(r.p,event)-axes.yaw))
     }
@@ -530,7 +535,7 @@ export class Game {
       if(this.flow.live)this.loop.advance(dt,step=>this.update(step))
       const r=this.session.run
       this.sound.environment(!this.flow.top,r?.spec.weather,r?.p.velocity)
-      this.display.draw(now,this.input)
+      this.display.draw(now,this.input,this.loop.alpha)
     }
     requestAnimationFrame(this.frame)
   }
