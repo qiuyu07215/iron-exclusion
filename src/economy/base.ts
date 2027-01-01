@@ -41,11 +41,22 @@ export function equip(p:Profile,slot:Slot,id?:string):Transaction{
     return ok('已恢复原装')
   }
   const mod=MODULE_BY_ID.get(id)
-  if(!mod||!p.modules.includes(id)||mod.slot!==slot)return fail('无法安装此模块')
+  if(!mod||p.damaged.includes(id)||!p.modules.includes(id)||mod.slot!==slot)return fail('无法安装此模块')
   if(fit[slot]===id)return fail('已安装此模块')
   fit[slot]=id
   if(!p.totals.equipped.includes(id))p.totals.equipped.push(id)
   return ok('已安装　'+mod.name)
+}
+export function moduleCost(id:string){
+  return Math.ceil((MODULE_BY_ID.get(id)?.price||3000)*.2)
+}
+export function fixModule(p:Profile,id:string){
+  if(p.active||!p.damaged.includes(id))return fail('组件不可维修')
+  const cost=moduleCost(id)
+  if(p.credits<cost)return fail('信用点不足')
+  p.credits-=cost
+  p.damaged.splice(p.damaged.indexOf(id),1)
+  return ok('组件已修复，可重新安装')
 }
 export function buyKit(p:Profile){
   if(p.active||p.spares>=RUN.maxKits-RUN.starterKits)return fail('备用组件已装满')
@@ -87,7 +98,7 @@ export function begin(p:Profile,seed:number):Launch|undefined{
   if(p.active||!Number.isInteger(seed)||seed<0||seed>0xffffffff)return
   const h=p.selected
   if(!p.unlocked.includes(h)||p.hp[h]<=0)return
-  const launch={hull:h,seed,hp:p.hp[h],kits:RUN.starterKits+p.spares,fit:{...p.fit[h]},available:[...p.modules]}
+  const launch={hull:h,seed,hp:p.hp[h],kits:RUN.starterKits+p.spares,fit:{...p.fit[h]},available:p.modules.filter(id=>!p.damaged.includes(id))}
   p.spares=0;p.active=launch
   return launch
 }

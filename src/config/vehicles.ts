@@ -40,18 +40,18 @@ export interface Module {
   id:string;slot:Slot;name:string;price:number;level:number;tier:1|2|3;desc:string;effects:Partial<Stats>
 }
 export const MODULES:Module[]=[
-  {id:'v1',slot:'drive',name:'涡流驱动',price:720,level:1,tier:1,desc:'极速 +3　加速 +1.2',effects:{speed:3,accel:1.2}},
-  {id:'v2',slot:'drive',name:'逐风矩阵',price:5250,level:5,tier:2,desc:'极速 +6　加速 +3　转向 +0.24',effects:{speed:6,accel:3,turn:.24}},
-  {id:'s1',slot:'shell',name:'琥珀力场',price:1250,level:2,tier:1,desc:'护盾 +20　防护 +3',effects:{shield:20,guard:3}},
-  {id:'s2',slot:'shell',name:'棱镜屏障',price:6850,level:6,tier:2,desc:'护盾 +48　防护 +6',effects:{shield:48,guard:6}},
-  {id:'c1',slot:'cell',name:'聚能电池',price:930,level:1,tier:1,desc:'能量 +32　充能时间 −0.25 秒',effects:{energy:32,charge:-.25}},
-  {id:'c2',slot:'cell',name:'极光电容',price:5600,level:5,tier:2,desc:'能量 +68　充能时间 −0.65 秒',effects:{energy:68,charge:-.65}},
-  {id:'r1',slot:'scan',name:'回声探头',price:850,level:1,tier:1,desc:'扫描距离 +32　冷却 −3 秒',effects:{scan:32,cooldown:-3}},
-  {id:'r2',slot:'scan',name:'深空信标',price:4650,level:4,tier:2,desc:'扫描距离 +65　冷却 −7 秒',effects:{scan:65,cooldown:-7}},
-  {id:'b1',slot:'cargo',name:'扩容货架',price:1100,level:2,tier:1,desc:'容量 +16',effects:{cargo:16}},
-  {id:'b2',slot:'cargo',name:'折叠货舱',price:4900,level:4,tier:2,desc:'容量 +36',effects:{cargo:36}},
-  {id:'p1',slot:'pulse',name:'蓝移线圈',price:1570,level:2,tier:1,desc:'脉冲强度 +6',effects:{power:6}},
-  {id:'p2',slot:'pulse',name:'日珥共振器',price:7650,level:7,tier:2,desc:'脉冲强度 +12　周期 −0.055 秒',effects:{power:12,cycle:-.055}}
+  {id:'v1',slot:'drive',name:'涡流驱动',price:720,level:1,tier:1,desc:'极速 +3　防护 −2%',effects:{speed:3,guard:-2}},
+  {id:'v2',slot:'drive',name:'逐风矩阵',price:5250,level:5,tier:2,desc:'极速 +6　防护 −5%',effects:{speed:6,guard:-5}},
+  {id:'s1',slot:'shell',name:'琥珀力场',price:1250,level:2,tier:1,desc:'护盾 +20　极速 −1',effects:{shield:20,speed:-1}},
+  {id:'s2',slot:'shell',name:'棱镜屏障',price:6850,level:6,tier:2,desc:'护盾 +48　极速 −4',effects:{shield:48,speed:-4}},
+  {id:'c1',slot:'cell',name:'聚能电池',price:930,level:1,tier:1,desc:'能量 −12　快充 −0.5 秒',effects:{energy:-12,charge:-.5}},
+  {id:'c2',slot:'cell',name:'极光电容',price:5600,level:5,tier:2,desc:'能量 +68　快充 +0.6 秒',effects:{energy:68,charge:.6}},
+  {id:'r1',slot:'scan',name:'回声探头',price:850,level:1,tier:1,desc:'扫描 −15 米　冷却 −6 秒',effects:{scan:-15,cooldown:-6}},
+  {id:'r2',slot:'scan',name:'深空信标',price:4650,level:4,tier:2,desc:'扫描 +65 米　冷却 +8 秒',effects:{scan:65,cooldown:8}},
+  {id:'b1',slot:'cargo',name:'扩容货架',price:1100,level:2,tier:1,desc:'容量 +16　转向 −0.08',effects:{cargo:16,turn:-.08}},
+  {id:'b2',slot:'cargo',name:'折叠货舱',price:4900,level:4,tier:2,desc:'容量 +36　转向 −0.32',effects:{cargo:36,turn:-.32}},
+  {id:'p1',slot:'pulse',name:'蓝移线圈',price:1570,level:2,tier:1,desc:'强度 −3　周期 −0.09 秒',effects:{power:-3,cycle:-.09}},
+  {id:'p2',slot:'pulse',name:'日珥共振器',price:7650,level:7,tier:2,desc:'强度 +14　周期 +0.15 秒',effects:{power:14,cycle:.15}}
 ]
 export const PART_NAMES:Record<Slot,string>={
   drive:'行走履带',shell:'车身护板',cell:'能源舱',scan:'探测组件',cargo:'储物架',pulse:'上部脉冲座'
@@ -60,7 +60,7 @@ export const FIELD_MODULES:Module[]=[
   {id:'tide',slot:'drive',name:'潮汐履带',tier:3,price:0,level:1,desc:'水面不再减速，草地加速。',effects:{waterGrip:1,speed:1}},
   {id:'phase',slot:'shell',name:'蝉蜕外壳',tier:3,price:0,level:1,desc:'护盾耗尽时展开 2.8 秒屏障，间隔 32 秒。',effects:{shield:10,phase:2.8}},
   {id:'dynamo',slot:'cell',name:'惯性飞轮',tier:3,price:0,level:1,desc:'每前进或倒退 10 米回收 2.5 能量。',effects:{energy:14,regenPerMeter:.25}},
-  {id:'firefly',slot:'scan',name:'萤火探头',tier:3,price:0,level:1,desc:'自动标记 62 米内的物资，主动扫描更远。',effects:{passive:62,scan:15}},
+  {id:'firefly',slot:'scan',name:'萤火探头',tier:3,price:0,level:1,desc:'被动接收 62 米内物资方位，扫描 +15 米。',effects:{passive:62,scan:15}},
   {id:'magnet',slot:'cargo',name:'磁吸拖架',tier:3,price:0,level:1,desc:'隔 14 米也能收取物资，无法穿墙。',effects:{cargo:10,magnet:5.8}},
   {id:'echo',slot:'pulse',name:'时砂棱镜',tier:3,price:0,level:1,desc:'每次命中使扫描冷却缩短 1.2 秒。',effects:{power:3,echo:1.2}}
 ]

@@ -2,7 +2,7 @@ import {Flow,type Overlay,type Tab} from './core/flow'
 import {FixedLoop} from './core/loop'
 import {Input} from './core/input'
 import {Session,randomSeed} from './core/session'
-import {dist,angleTo,wrapAngle} from './core/math'
+import {clockText,dist,angleTo,wrapAngle} from './core/math'
 import {DEFAULTS,type Settings} from './config/settings'
 import {MODULE_BY_ID,VEHICLES,SLOTS,prototypeId,type Hull,type Slot} from './config/vehicles'
 import {RUN} from './config/rules'
@@ -116,7 +116,7 @@ export class Game {
     if(f.top==='map')this.display.region()
     if(this.modal.firstElementChild)this.modal.firstElementChild.setAttribute('role','dialog')
     this.app.inert=!!this.modal.firstElementChild
-    this.last=performance.now()
+    if(!f.planning)this.last=performance.now()
     this.loop.reset()
   }
   private overlay(top:Overlay|undefined){
@@ -152,6 +152,7 @@ export class Game {
   private back(){
     const f=this.flow,s=this.session
     if(f.top==='loot'||f.top==='inventory'){s.box=undefined;this.inventory.reset();s.persist()}
+    if(f.planning)s.persist()
     if(f.top==='workshop'){
       this.desk.preview=undefined
       if(s.run&&s.box&&s.run.nearby!==s.box){
@@ -171,7 +172,7 @@ export class Game {
   private goBase(){
     const s=this.session
     if(s.saved){
-      this.ask('有进行中的任务','返回基地将中止该任务，并失去尚未撤离的物资。取消后可从主菜单继续任务。','中止并结算',()=>{
+      this.ask('有进行中的任务','返回基地将中止该任务，损失本局物资，并有 35% 概率损坏一件用过的模块。取消后可从主菜单继续任务。','中止并结算',()=>{
         s.resume();this.end(true)
       },true)
       return
@@ -271,7 +272,7 @@ export class Game {
     if(!run){this.notice('请先在基地选择可用载具');return}
     this.blankNotice();this.inventory.reset()
     this.input.center(resume?run.p.upper:run.p.yaw);this.input.zoom=13
-    this.lastAuto=run.elapsed;this.lastEvac=-1
+    this.lastAuto=run.spent;this.lastEvac=-1
     this.paint()
     this.input.capture()
     this.sound.cue('start')
@@ -327,7 +328,6 @@ export class Game {
         break
       case 'KeyF':
         if(!r.scan())this.notice('扫描冷却还剩 '+Math.ceil(r.p.ping)+' 秒',1200)
-        else this.notice('扫描已开启　/　范围 '+r.p.stats.scan+' m',1550)
         break
     }
   }
@@ -354,6 +354,7 @@ export class Game {
         if(p.unlocked.includes(hull)){economy.select(p,hull);this.session.persist()}
         this.paint();break
       case 'unlock':tx(economy.unlock(p,hull));break
+      case 'fix-module':tx(economy.fixModule(p,id));break
       case 'repair':tx(economy.repair(p));break
       case 'repair-part':tx(economy.repair(p,true));break
       case 'buy-kit':tx(economy.buyKit(p));break
@@ -438,7 +439,7 @@ export class Game {
           this.ask('存储不可用','仍可在本页主菜单中继续本局。关闭或刷新页面将丢失当前会话。','返回主菜单',()=>{s.suspend();this.paint()})
         }else{s.suspend();this.paint();this.notice('局内进度已保存')}
         break
-      case 'abort':this.ask('中止本次任务','未撤离的货物和随车备用组件将丢失，已存入仓库的物资和已购模块将保留。','确认中止',()=>this.end(true),true);break
+      case 'abort':this.ask('中止本次任务','货物、样品和备用组件将丢失，35% 概率损坏一件本局用过的自有模块。','确认中止',()=>this.end(true),true);break
       case 'mute':
         if(s.settings.volume>0){this.previousVolume=s.settings.volume;s.settings.volume=0}
         else s.settings.volume=this.previousVolume
@@ -467,7 +468,7 @@ export class Game {
       case 'clear-marker':case 'port-marker':case 'signal-marker':case 'district-marker':{
         const r=s.run
         if(!r)return
-        const pt=act==='signal-marker'?r.signal:act==='district-marker'?DISTRICTS.find(d=>d.id===id):r.spec.ports.find(port=>port.id===id)
+        const pt=act==='signal-marker'?r.signalTarget:act==='district-marker'?DISTRICTS.find(d=>d.id===id):r.spec.ports.find(port=>port.id===id)
         r.marker=pt?{x:pt.x,z:pt.z,name:'导航标记'}:undefined
         this.paint()
         break
@@ -522,8 +523,11 @@ export class Game {
       if(tick!==this.lastEvac){this.lastEvac=tick;this.sound.cue('evac')}
     }else this.lastEvac=-1
     if(r.result){this.end();return}
-    if(r.elapsed-this.lastAuto>=RUN.autoSaveSeconds){
-      this.lastAuto=r.elapsed
+    this.autoSave(r)
+  }
+  private autoSave(r:NonNullable<Session['run']>){
+    if(r.spent-this.lastAuto>=RUN.autoSaveSeconds){
+      this.lastAuto=r.spent
       this.session.persist()
     }
   }
@@ -534,6 +538,14 @@ export class Game {
     if(!document.hidden){
       if(this.flow.live)this.loop.advance(dt,step=>this.update(step))
       const r=this.session.run
+      if(r&&this.flow.planning){
+        r.planFor(dt)
+        const clock=document.querySelector<HTMLElement>('[data-countdown]')
+        const label=clockText(r.remaining)
+        if(clock&&clock.textContent!==label)clock.textContent=label
+        if(r.result)this.end()
+        else this.autoSave(r)
+      }
       this.sound.environment(!this.flow.top,r?.spec.weather,r?.p.velocity)
       this.display.draw(now,this.input,this.loop.alpha)
     }

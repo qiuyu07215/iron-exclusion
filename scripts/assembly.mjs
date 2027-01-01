@@ -1,3 +1,4 @@
+import {approachExit} from './remote-exit.mjs'
 import {openGame,getBrowser,output,gpuInfo} from './browser.mjs'
 import {writeFileSync} from 'node:fs'
 import assert from 'node:assert/strict'
@@ -107,10 +108,7 @@ try{
   await visible('#clock')
   await snap('assembly-raid',280)
   ok('refresh resumed fit; detach returned one prototype')
-  await key('x')
-  await page.keyboard.down('s')
-  await visible('.evacuating',20000)
-  await page.keyboard.up('s');await stop()
+  await approachExit(page)
   await visible('.success-report')
   const win=(await saved()).profile
   assert.ok(win.modules.includes('dynamo'))
@@ -130,7 +128,7 @@ try{
   await click('abort');await click('approve')
   await visible('.failure-report')
   const loss=(await saved()).profile
-  assert.deepEqual(loss.fit.atlas,win.fit.atlas)
+  assert.deepEqual(loss.fit.atlas,Object.fromEntries(Object.entries(win.fit.atlas).filter(([,id])=>!loss.damaged.includes(id))))
   assert.ok(loss.modules.includes('dynamo'))
   ok('failed run restored pre-deployment selection')
   assert.deepEqual(errors,[])

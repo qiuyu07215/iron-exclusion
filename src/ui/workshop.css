@@ -68,4 +68,4 @@
 }
 @media(max-width:1130px){.assembly{padding:0 2.1vw;grid-template-columns:14.72rem 1fr 20rem}.assembly-slot{gap:.72rem;padding:.52rem .72rem}.assembly-slot>small{display:none}.assembly-right{padding:1rem}.diff-table>div{grid-template-columns:1fr 4.6rem 16px 4.84rem}}
 @media(max-width:960px){.assembly{padding:0 .86rem;grid-template-columns:11.5rem 1fr 17.42rem}.assembly-slot{gap:.52rem;padding-inline:.5rem}.assembly-slot .icon{width:20px}.assembly-slot .icon:last-child{display:none}.part-row{padding-right:.35rem;gap:.19rem}.try-part{gap:.33rem;padding-left:.28rem;font-size:.89rem}.diff-table>div{font-size:.81rem;grid-template-columns:1fr 4.5rem 13px 4.3rem}.component-caption span{font-size:.72rem}.work-tools .outline{padding:0 .7rem;font-size:.82rem}.field-workshop>footer p{font-size:.8rem}.assembly-right{padding:.74rem}.assembly-slot b{font-size:.92rem}}
-@media(max-width:700px){.assembly{min-width:640px}.field-workshop>header small,.component-caption span{display:none}.work-tools .outline{padding:0 .35rem;gap:.33rem}}
+@media(max-width:700px){.assembly{min-width:640px}.component-caption span{display:none}.work-tools .outline{padding:0 .35rem;gap:.33rem}}

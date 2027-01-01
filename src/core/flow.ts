@@ -7,6 +7,7 @@ export class Flow {
   private stack:Overlay[]=[]
   get top() { return this.stack.at(-1) }
   get live() { return this.screen==='raid' && !this.top }
+  get planning(){return this.inField&&(this.top==='map'||this.top==='workshop')}
   get inField(){return this.screen==='raid'}
   goto(screen:Screen,tab:Tab='garage') { this.stack=[]; this.screen=screen; this.tab=tab }
   open(overlay:Overlay) {

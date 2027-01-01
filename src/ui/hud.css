@@ -10,6 +10,7 @@
 .mission-area small{color:#ebeee5;font-size:.808rem;padding-left:.76rem;border-left:1px solid #ffffffa1}
 .mission-text{border-left:3px solid var(--amber);display:grid;gap:.26rem;padding:.56rem 1.57rem .61rem .97rem;background:linear-gradient(90deg,#0a151df0,#0a151dbd 78%,transparent)}
 .mission-text b{color:#ffb54c;font-size:1rem}
+#echo-readout:not(:empty){margin-top:.45rem;border-left:3px solid #68dfdf;background:#091920df;padding:.48rem .7rem;color:#aaf4f1;font-size:.86rem;line-height:1.55;text-wrap:balance}
 #field-feed{margin-top:.52rem;padding:.44rem .8rem;width:fit-content;background:#101d24e6;border-left:3px solid var(--mint);color:#9cf7d7;font-size:.84rem;opacity:0;transition:opacity .18s}
 #field-feed.shown{opacity:1}
 .mission-text span{font-size:.84rem;line-height:1.54;color:#e4edeb}

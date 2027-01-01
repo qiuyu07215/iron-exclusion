@@ -26,6 +26,7 @@ const cases=[
   ['airlift',['scripts/airlift.mjs']],
   ['scenarios',[...typed,'scripts/scenarios.mjs']],
   ['landmarks',[...typed,'scripts/landmarks.mjs']],
+  ['south',[...typed,'scripts/south.mjs']],
   ['layouts',['scripts/layouts.mjs']],
   ['soak',['scripts/soak.mjs']],
   ['resources',['scripts/resources.mjs']]

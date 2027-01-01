@@ -73,11 +73,11 @@ export function guide(){
   return `<section class="dialog guide-dialog">${modalHeader('操作说明','FIELD MANUAL　/　17')}
     <div class="guide-intro">
       <article><b>01　搜集</b><p>沿公路驶向前方补给箱。靠近按 E 搜查，再按 E 拾取。双击或拖动可转移一组。</p></article>
-      <article><b>02　探索</b><p>开箱可能惊醒休眠机。按 F 扫描，蓝点代表休眠机。瞄准时击毁目标，脉冲可穿透一次。Q 恢复耐久。</p></article>
-      <article><b>03　撤离</b><p>在 ${RUN.duration/60} 分钟内进入绿色撤离区，停留 ${RUN.extractSeconds} 秒。首局可按 S 倒车返回南线接驳站。</p></article>
+      <article><b>02　探索</b><p>开箱可能惊醒休眠机。按 F 扫描，按方位和距离区间搜索。瞄准时击毁目标，脉冲可穿透一次。Q 恢复耐久。</p></article>
+      <article><b>03　撤离</b><p>在 ${RUN.duration/60} 分钟内进入绿色撤离区，停留 ${RUN.extractSeconds} 秒。南线关闭，按 M 选远端出口。</p></article>
     </div>
     <div class="bindings">${keys.map(([k,v])=>`<div><kbd>${k}</kbd><span>${v}</span></div>`).join('')}</div>
-    <p class="hint-line">打开面板会暂停。按 G 可装上已拥有或刚拾取的组件，点模型可选择部位。带回试制件解锁图纸，失败则丢失货物并恢复原搭配。失去鼠标控制时点击场景可重新捕获。</p>
+    <p class="hint-line">地图和改装期间倒计时继续。按 G 可装上已拥有或刚拾取的组件，点模型可选择部位。带回试制件解锁图纸，失败丢失货物和样品，35% 概率损坏一件使用过的自有模块。失去鼠标控制时点击场景可重新捕获。</p>
     <footer class="dialog-actions"><button class="primary" data-act="back">知道了 ${icon('check',17)}</button></footer>
   </section>`
 }

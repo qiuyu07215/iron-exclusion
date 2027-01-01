@@ -27,8 +27,6 @@ function groundAtlas(layout:Layout,compact:boolean){
       g.fillRect(d.x+i*8,d.z+j*8,7.87,7.87)
     }
   }
-  // Service pads near the entry.
-  g.fillStyle='#aca99c';g.fillRect(-60,274,119,51)
   for(let i=0;i<25000;i++){
     dot(r.range(-SIZE,SIZE),r.range(-SIZE,SIZE),r.range(.1,5.5),r.range(.1,3.5),r.pick(['#573a2114','#a08f7222','#1d241d14']),r.range(0,6))
   }
@@ -133,7 +131,7 @@ export function makeGround(layout:Layout,compact=false) {
   const tiles:T.Mesh[]=[],material=detailMaterial(groundAtlas(layout,compact),weatheredTexture(1.32))
   const normal=new T.Vector3()
   const earth=new T.Color('#d3c2a3'),grass=new T.Color('#7d8759'),moss=new T.Color('#777442'),rock=new T.Color('#918579')
-  const col=new T.Color(),white=new T.Color('#eeeeea'),dry=new T.Color('#b0a084')
+  const col=new T.Color(),white=new T.Color('#eeeeea'),dry=new T.Color('#b0a084'),concrete=new T.Color('#a39f93')
   const count=12,side=SIZE/count
   for(let row=0;row<count;row++)for(let column=0;column<count;column++){
     const geo=new T.PlaneGeometry(side*2,side*2,side,side)
@@ -155,13 +153,19 @@ export function makeGround(layout:Layout,compact=false) {
         const margin=Math.min(80-Math.abs(x-d.x),72-Math.abs(z-d.z))
         paved=Math.max(paved,smooth(-.45,3,margin))
       }
-      if(z>250&&z<359){
-        natural=Math.min(natural,smooth(25,71,Math.abs(x)))
-        paved=Math.max(paved,smooth(-1,3,Math.min(59-Math.abs(x),z-274,325-z)))
-      }
+      if(z>250&&z<359)natural=Math.min(natural,smooth(25,71,Math.abs(x)))
       col.copy(grass).lerp(moss,n*.56).lerp(earth,smooth(.73,1.19,n)).lerp(rock,smooth(2,12,8-y)*.14)
       if(x< -320&&z< -310)col.lerp(rock,smooth(0,119,Math.min(-320-x,-310-z))*.84)
-      col.lerp(dry,1-natural).lerp(white,paved)
+      col.lerp(dry,1-natural)
+      // Blend the service pad in vertex colors so its edge cannot expose the white atlas.
+      if(z>273&&z<326)col.lerp(concrete,smooth(-1,3,Math.min(59-Math.abs(x),z-274,325-z)))
+      col.lerp(white,paved)
+      // Darken only the southern apron and verges, fading out at the lane and grass.
+      const southMargin=Math.min(72-Math.abs(x),z-250,415-z)
+      if(southMargin>0){
+        const apron=smooth(0,18,southMargin)*smooth(5,8,road)*(1-natural)
+        col.multiplyScalar(1-.38*apron)
+      }
       if(y< -1.2&&road>8)col.lerp(rock,smooth(-1.2,-3.9,y))
       col.multiplyScalar(mix(.69,1.07,noise(x*.22,z*.22))*(.87+n*.2))
       col.toArray(colors,i*3)

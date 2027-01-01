@@ -79,7 +79,7 @@ try{
   }
   report.timeoutOutcome=intro.result?.outcome
   assert.equal(intro.result?.outcome,'timeout')
-  assert.equal(report.timeoutSteps,43200)
+  assert.equal(report.timeoutSteps,Math.round(RUN.duration/STEP))
   assert.deepEqual(report.issues,[])
   report.passed=true
 }catch(e){report.failure=e.stack;console.error(e);process.exitCode=1}

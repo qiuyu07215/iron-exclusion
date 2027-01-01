@@ -12,25 +12,25 @@ import {money,numberText,slots} from './inventory'
 import {modalHeader} from './menu'
 
 export function fieldMap(r:Raid){
-  const pin=r.markedDistrict
+  const pin=r.markedArea
   const width=HALF/500
-  const line=pin?pin.name+'　·　'+['低','中','高'][pin.risk-1]+'风险　·　'+Math.ceil(dist(r.p,pin))+' m':`${width} × ${width} km　/　单击地图或区域导航`
-  const desc=pin?pin.detail:`进入绿色撤离区后停留 ${RUN.extractSeconds} 秒。地图开启时任务暂停。`
+  const line=pin?(r.visited.includes(pin.id)?pin.name:'未知区域 '+pin.code)+'　·　'+(r.knowsRisk(pin)?['低','中','高'][pin.risk-1]+'风险':'风险未知')+'　·　'+Math.ceil(dist(r.p,pin))+' m':`${width} × ${width} km　/　单击地图或区域导航`
+  const desc=pin&&r.visited.includes(pin.id)?pin.detail:`进入绿色撤离区后停留 ${RUN.extractSeconds} 秒。倒计时继续，靠近或扫描可获知风险。`
   return `<section class="dialog field-map">
     <div class="map-canvas"><canvas id="region" aria-label="大地图，点击设定导航点" width="1240" height="1240"></canvas>
       <div class="map-legend"><span>▲ 载具</span><span class="success">↗ 撤离</span><span class="amber">■ 物资</span><span class="warn">● 机械单位</span></div>
     </div>
     <div class="map-notes">
       ${modalHeader('第 17 工业区','SECTOR 17　/　'+WEATHER_NAME[r.spec.weather])}
-      <div class="subhead"><b>任务剩余</b><strong>${clockText(r.remaining)}</strong></div>
+      <div class="subhead"><b>任务剩余</b><strong data-countdown>${clockText(r.remaining)}</strong></div>
       <p class="region-info"><b>${line}</b>${desc}</p>
       <div class="exit-actions">${r.spec.ports.map(p=>`<button class="outline" data-act="port-marker" data-id="${p.id}">${icon('exit',17)} ${p.name} <b>${Math.ceil(dist(r.p,p))} m</b></button>`).join('')}</div>
       <button class="signal-card" data-act="signal-marker">
-        <small>◆ ${r.spec.district.name}　/　${r.spec.event.name}</small>
+        <small>◆ ${r.visited.includes(r.spec.district.id)?r.spec.district.name:'信号搜索区'}　/　${r.spec.event.name}</small>
         <span>${r.signalAcquired?'密钥已回收，前往撤离区':r.spec.event.hint}</span>
-        <b>${Math.ceil(dist(r.p,r.signal))} m ${icon('arrow',16)}</b>
+        <b>${Math.ceil(dist(r.p,r.signalTarget))} m ${icon('arrow',16)}</b>
       </button>
-      <div class="visited-list">${DISTRICTS.map(d=>`<button class="${r.visited.includes(d.id)?'success':''}" data-act="district-marker" data-id="${d.id}" title="${d.detail}" aria-pressed="${pin===d}"><span>${r.visited.includes(d.id)?'✓':d.code}</span> ${d.label} <i class="danger-${d.risk}">${'▮'.repeat(d.risk)}</i></button>`).join('')}</div>
+      <div class="visited-list">${DISTRICTS.filter(d=>r.adjacent(d)).map(d=>`<button class="${r.visited.includes(d.id)?'success':''}" data-act="district-marker" data-id="${d.id}" title="${r.visited.includes(d.id)?d.detail:'进入区域以获取情报'}" aria-pressed="${pin===d}"><span>${r.visited.includes(d.id)?'✓':d.code}</span> ${r.visited.includes(d.id)?d.label:'未知区域'} ${r.knowsRisk(d)?`<i class="danger-${d.risk}">${'▮'.repeat(d.risk)}</i>`:'?'}</button>`).join('')}</div>
       <div class="map-actions"><button class="quiet" data-act="clear-marker" ${!r.marker?'disabled':''}>清除标记</button>
       <button class="primary" data-act="back">返回任务 <kbd>M</kbd></button></div>
     </div>
@@ -53,6 +53,7 @@ export function report(r:Report,review=false){
         ${r.bag.length?slots(r.bag,'store',undefined,4,4,true):'<p class="no-items">未携带物资</p>'}
       </section>
       <div class="report-goals"><div class="subhead"><b>完成任务</b><span>${r.tasks.length+(r.event&&ok?1:0)} 项</span></div>
+        ${r.damagedModule?`<p class="warn">${MODULE_BY_ID.get(r.damagedModule)?.name} 损坏，请到基地改装台修复</p>`:''}
         ${(r.blueprints??[]).map(id=>`<p class="success">${icon('tune',17)} 解锁图纸　${MODULE_BY_ID.get(id)?.name}</p>`).join('')}
         ${r.event&&ok?`<p class="success">${icon('signal',17)} 回收异常信号 ${money(RUN.eventBonus)}</p>`:''}
         ${r.tasks.map(id=>{const c=contract(id);return `<p>${icon('check',17)} ${c.name}<small>+${c.xp} XP</small>${money(c.credits)}</p>`}).join('')}
@@ -61,7 +62,7 @@ export function report(r:Report,review=false){
       </div>
     </div>
     <footer class="dialog-actions split">
-      <p>${ok?'已由'+r.port+'返回基地。物资可在仓库出售。':'本局物资丢失，仓库与改装保留。'+(r.rescued?'基地已恢复至 '+r.restored+' 点耐久。':'')}</p>
+      <p>${ok?'已由'+r.port+'返回基地。物资可在仓库出售。':'货物和样品丢失，仓库与图纸保留。'+(r.rescued?'基地已恢复至 '+r.restored+' 点耐久。':'')}</p>
       <button class="primary" data-act="${review?'back':'return-base'}">返回基地 ${icon('arrow',18)}</button>
     </footer>
   </section>`

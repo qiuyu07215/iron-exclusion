@@ -85,14 +85,15 @@ test('field refits cannot reset recharge, heal, restore shields or bypass phase 
   assert.equal(r.p.energy,108);assert.equal(r.p.shield,48)
 })
 
-test('dynamo recovers on real travel, echo on hit, firefly spots a cache outside normal range',()=>{
+test('dynamo recovers on real travel, echo on hit, firefly reports bearings outside normal range',()=>{
   const {r}=make(['dynamo','firefly','echo'])
   assert.ok(!r.boxes[2].discovered)
   r.swap('scan','firefly');r.swap('cell','dynamo');r.swap('pulse','echo')
   r.p.energy=4;r.p.jam=10
   r.step(idleAxes(),STEP)
   assert.equal(r.p.energy,4)
-  assert.equal(r.boxes[2].discovered,true)
+  assert.equal(r.boxes[2].discovered,false)
+  assert.match(r.echoes,/物资 .*30–60 m/)
   for(let i=0;i<94;i++)r.step({...idleAxes(),throttle:1},STEP)
   assert.ok(r.meters>8)
   assert.ok(Math.abs(r.p.energy-(4+r.meters*.25))<1e-7)

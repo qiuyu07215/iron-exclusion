@@ -64,7 +64,7 @@ try{
   await check('hud',['#hp','#shield','#clock','#energy','.mission-block','.map-block','.cargo-strip'],[['.left-hud','.cargo-strip'],['.right-hud','.cargo-strip'],['.map-block','.mission-block'],['.map-block','.right-hud']])
   await key('g');await click('slot','drive');await click('preview','tide')
   await check('workshop',['.assembly-left','.assembly-right','.pair-hint','.field-workshop footer','#selected-anchor'])
-  await key('g');await key('m');await click('district-marker','array')
+  await key('g');await key('m');await click('district-marker','yard')
   await check('map',['#region','.region-info','.exit-actions','.map-actions','.visited-list'],[['#region','.map-notes'],['.signal-card','.visited-list']])
   await key('m');await key('Tab')
   await check('inventory',['.loot-dialog','.empty-drop','.inspect','.stash-foot','[data-list=bag]'])

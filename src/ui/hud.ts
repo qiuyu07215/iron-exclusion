@@ -1,7 +1,7 @@
 import * as T from 'three'
 import type {Signal} from '../gameplay/combat'
 import { BOTS } from '../config/bots'
-import {marked,echoContact} from '../gameplay/contacts'
+import {marked} from '../gameplay/contacts'
 import { VEHICLES } from '../config/vehicles'
 import { DISTRICTS, WEATHER_NAME, type Zone } from '../config/map'
 import {RUN} from '../config/rules'
@@ -26,6 +26,7 @@ function hudTree(run:Raid){
     <div class="mission-block">
       <div class="mission-area">${icon('pin',19)}<b id="zone"></b><small>${WEATHER_NAME[run.spec.weather]}</small></div>
       <div class="mission-text"><b id="objective"></b><span id="instruction"></span></div>
+      <div id="echo-readout" role="status"></div>
       <div id="field-feed" role="status"></div>
     </div>
     <div class="hud-north"><b id="bearing"></b></div>
@@ -130,13 +131,13 @@ export class Hud {
     const start=first&&!r.first.opened&&!r.bag.length
     const forward=Math.abs(wrapAngle(p.yaw))<.21&&Math.abs(p.x)<7.3
     let title=r.signalAcquired?'密钥已回收':r.spec.event.name
-    let detail=r.signalAcquired?'到任意绿色撤离区带回密钥':r.spec.district.name+'　/　寻找异常信号舱'
+    let detail=r.signalAcquired?'到任意绿色撤离区带回密钥':'M 查看信号搜索区　/　寻找异常信号舱'
     if(start){
       title='搜查入区补给'
       detail=forward&&p.z>r.first.z?'W 前进　·　靠近补给箱按 E':'靠近黄色补给箱按 E　·　M 查看地图'
     }else if(first&&r.bag.length&&!r.signalAcquired){
       title='带回物资或继续探索'
-      detail=forward&&p.z<nearest.z?'S 倒车可返回南线接驳站，或继续探索':'M 查看地图　·　驶入绿色撤离区'
+      detail='南线关闭　·　M 选择撤离路线'
     }
     if(r.marker){title='前往'+(r.markedDistrict?.name??'标记点');detail='目标距离　'+Math.ceil(dist(p,r.marker))+' m'}
     if(this.disabled!==r.combat.kills){
@@ -144,6 +145,8 @@ export class Hud {
       this.text('field-feed','机械失效 × '+this.disabled+'　·　可搜查残件')
     }
     this.ref('field-feed').classList.toggle('shown',r.elapsed<this.feedUntil)
+    const echoes=r.echoes
+    this.text('echo-readout',echoes?(p.scan?'扫描回波':'萤火探头')+'　'+echoes:'')
     if(r.remaining<90){title='尽快撤离';detail=nearest.name+'　'+Math.ceil(dist(p,nearest))+' m'}
     if(r.evac.current){title='已进入撤离区';detail='留在绿色范围内，等待接驳'}
     this.text('objective',title);this.text('instruction',detail)
@@ -244,20 +247,20 @@ export class Hud {
       const pos=this.project(r.marker,groundY(r.marker.x,r.marker.z)+4,camera,w,h)
       if(pos.front&&safe(pos.x,pos.y))this.tag(pos.x,pos.y,Math.ceil(dist(p,r.marker))+' m','#82e6ff',sz,'signal')
     }
-    const visible=r.boxes.filter(b=>b.discovered&&b.bag.length&&b!==r.nearby&&dist2(p,b)<(b.kind==='signal'?228:p.scan?p.stats.scan:p.stats.passive??RUN.viewCacheRadius)**2)
+    const visible=r.boxes.filter(b=>b.discovered&&b.bag.length&&b!==r.nearby&&dist2(p,b)<RUN.viewCacheRadius**2)
     visible.sort((a,b)=>dist2(p,a)-dist2(p,b))
     for(const box of visible.slice(0,RUN.scanTags)){
       const d=Math.ceil(dist(p,box))
       const pos=this.project(box,groundY(box.x,box.z)+(box.kind==='signal'?4.6:2.68),camera,w,h)
       if(!pos.front||!safe(pos.x,pos.y))continue
-      if(!p.scan&&box.kind!=='signal'&&!r.combat.nav.index.clear(p,box,.2))continue
-      const classify=box.kind==='signal'||!!p.scan||!!p.stats.passive
+      if(!r.combat.nav.index.clear(p,box,.2))continue
+      const classify=box.kind==='signal'
       const label=classify?CACHE_NAMES[box.kind]+'  '+d+' m':box===r.first?d+' m':''
       this.tag(pos.x,pos.y,label,box.kind==='rare'?'#daa3ff':classify?'#ffc765':'#dcc69c',classify?sz:sz*.86,box.kind==='signal'?'signal':'square')
     }
     for(const b of r.combat.bots){
       if(!marked(p,b,r.combat.nav.index))continue
-      if(!echoContact(p,b)&&b.id!==p.target&&!b.lockTime)continue
+      if(b.id!==p.target&&!b.lockTime)continue
       const spec=BOTS[b.kind]
       const pos=this.project(b,groundY(b.x,b.z)+spec.lift+1.97,camera,w,h)
       if(!pos.front||!safe(pos.x,pos.y))continue

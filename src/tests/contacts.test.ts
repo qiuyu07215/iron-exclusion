@@ -39,8 +39,8 @@ test('quiet contacts are hidden on approach and the first reticle stays neutral'
   assert.ok(!recognized(p,b)&&!marked(p,b,s)&&p.target===-1)
   assert.ok(c.scan())
   c.step(idleAxes(),STEP)
-  assert.ok(echoContact(p,b)&&marked(p,b,s))
-  assert.equal(p.target,0)
+  assert.ok(echoContact(p,b)&&!marked(p,b,s))
+  assert.equal(p.target,-1)
   assert.equal(b.state,'sleep')
   p.scan=0
   c.step(idleAxes(),STEP)

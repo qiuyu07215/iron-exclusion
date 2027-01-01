@@ -99,7 +99,7 @@ function shop(p:Profile,d:Desk) {
       return `<article class="product ${gated?'locked':''}">
         <div class="product-icon ${m.tier===2?'high':''}">${icon(m.slot,29)}<small>${m.tier===2?'II':'I'}</small></div>
         <div class="product-copy"><h4>${m.name}</h4><p>${m.desc}</p></div>
-        <div class="product-action">${owned?`<button class="outline" data-act="slot-link" data-id="${m.slot}">${on?'已装配':'前往安装'}${icon('chev',14)}</button>`:
+        <div class="product-action">${owned?`<button class="outline" data-act="slot-link" data-id="${m.slot}">${p.damaged.includes(m.id)?'前往维修':on?'已装配':'前往安装'}${icon('chev',14)}</button>`:
           `<button class="outline" data-act="buy" data-id="${m.id}" ${gated||poor?'disabled':''}>
             ${gated?icon('lock',14)+' LV. '+m.level:poor?'余额不足':'购买'} ${money(m.price)}</button>`}</div>
       </article>`
@@ -168,9 +168,9 @@ function deploy(p:Profile,d:Desk) {
         <div class="loadout-list">${SLOTS.map(k=>`<button data-act="slot-link" data-id="${k}">${icon(k,17)}${MODULE_BY_ID.get(p.fit[h][k]||'')?.name||'原装'+SLOT_NAME[k]}</button>`).join('')}</div>
       </section>
       <section class="pane briefing">
-        <small class="section-label">区域事件　/　${spec.district.name}</small>
+        <small class="section-label">区域事件　/　位置待查</small>
         <h3>${icon('signal',20)} ${spec.event.name}</h3>
-        <p>${spec.event.hint} 完成并撤离可额外获得 ${money(RUN.eventBonus)}。</p>
+        <p>${spec.event.hint} 撤离奖励 ${money(RUN.eventBonus)}。失败有 35% 概率损坏一件用过的模块。</p>
         <div class="mini-goals">${activeTasks(p).map(c=>`<div>${icon('tasks',16)}<span>${c.desc}</span><b>${c.read(p)}/${c.goal}</b></div>`).join('')}</div>
       </section>
       <div class="seed-line"><label for="seed">地图种子</label><input id="seed" type="number" min="0" max="4294967295" value="${d.seed}" step="1" aria-label="地图种子"/>

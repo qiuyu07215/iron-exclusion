@@ -16,6 +16,7 @@
     "test:soak": "node scripts/soak.mjs",
     "test:layouts": "node scripts/layouts.mjs",
     "test:landmarks": "node --import tsx scripts/landmarks.mjs",
+    "test:south": "node --import tsx scripts/south.mjs",
     "test:resources": "node scripts/resources.mjs",
     "test:airlift": "node scripts/airlift.mjs",
     "test:scenarios": "node --import tsx scripts/scenarios.mjs",

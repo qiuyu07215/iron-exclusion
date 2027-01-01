@@ -1,5 +1,6 @@
 import {ECON,RUN} from '../config/rules'
-import {VEHICLES,prototypeId,SLOTS,fittingFor} from '../config/vehicles'
+import {Rng} from '../core/math'
+import {HULLS,VEHICLES,prototypeId,SLOTS,fittingFor} from '../config/vehicles'
 import {ITEM} from '../config/items'
 import {units,worth,put,copyBag} from '../inventory/bag'
 import type {Debrief} from '../gameplay/raid'
@@ -11,6 +12,7 @@ export function resolveRaid(p:Profile,r:Debrief):Report|undefined{
   if(!p.active||p.active.hull!==r.hull||p.active.seed!==r.seed)return
   const success=r.outcome==='extracted',levelBefore=levelOf(p),initial=p.credits,oldXp=p.xp
   const t=p.totals,value=worth(r.bag)
+  let damagedModule:string|undefined
   const blueprints:string[]=[]
   t.runs++;t.scans+=r.scans;t.travel+=Math.round(r.distance);t.opened+=r.opened
   t.robots+=r.kills;t.elites+=r.elites;t.repairs+=r.repairs
@@ -39,7 +41,7 @@ export function resolveRaid(p:Profile,r:Debrief):Report|undefined{
       for(const slot of SLOTS){
         const id=r.finalFit[slot]
         if(!id){delete fit[slot];continue}
-        if(!fittingFor(slot,id)||!p.modules.includes(id))continue
+        if(p.damaged.includes(id)||!fittingFor(slot,id)||!p.modules.includes(id))continue
         fit[slot]=id
         if(!t.equipped.includes(id))t.equipped.push(id)
       }
@@ -48,12 +50,20 @@ export function resolveRaid(p:Profile,r:Debrief):Report|undefined{
     p.credits+=ECON.successBase+r.scored+(r.event?RUN.eventBonus:0)
     p.xp+=ECON.successXp+Math.floor(value*ECON.salvageXp)
   }else{
+    const risk=new Rng(r.seed).fork(7081+t.runs)
+    const exposed=[...new Set([...Object.values(p.active.fit),...r.usedModules??[]])]
+      .filter(id=>p.modules.includes(id)&&!p.damaged.includes(id))
+    if(exposed.length&&risk.chance(ECON.damageChance)){
+      damagedModule=risk.pick(exposed)
+      p.damaged.push(damagedModule)
+      for(const h of HULLS)for(const slot of SLOTS)if(p.fit[h][slot]===damagedModule)delete p.fit[h][slot]
+    }
     t.winStreak=0;p.spares=0;p.xp+=ECON.failureXp
   }
   p.xp+=r.visited.length*ECON.perZoneXp+r.kills*ECON.perBotXp
   const done=checkTasks(p)
   const report:Report={...r,bag:copyBag(r.bag),levelBefore,levelAfter:levelOf(p),xp:p.xp-oldXp,credits:p.credits-initial,
-    tasks:done.map(c=>c.id),restored,rescued:restored>r.hp,blueprints}
+    damagedModule,tasks:done.map(c=>c.id),restored,rescued:restored>r.hp,blueprints}
   p.last=report
   delete p.active
   return report

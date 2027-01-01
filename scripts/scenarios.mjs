@@ -40,6 +40,9 @@ function ok(msg){report.checks.push(msg);console.log(msg)}
 try{
   await start(r=>{for(const m of FIELD_MODULES)put(r.bag,m.id,1)})
   await key('g');await show('.field-workshop')
+  const before=await page.locator('[data-countdown]').innerText()
+  await page.waitForTimeout(1250)
+  assert.ok(await page.locator('[data-countdown]').innerText()<before)
   for(const m of FIELD_MODULES){
     await click('slot',m.slot)
     await click('equip',m.id)
@@ -67,7 +70,10 @@ try{
   })
   await page.waitForTimeout(480)
   await snap('sleep')
-  await key('f');await page.waitForTimeout(380);await snap('reveal')
+  await key('f');await page.waitForTimeout(380)
+  assert.match(await page.locator('#echo-readout').innerText(),/物资 西南 30–60 m.*机械 北 0–30 m/)
+  assert.equal(await page.locator('#notice').innerText().then(t=>t.includes('物资 西南')),false)
+  await snap('reveal')
   await key('Escape')
   assert.equal((await saved()).snapshot.bots[0].state,'sleep')
   await click('back')
@@ -80,8 +86,16 @@ try{
   await snap('awakening')
   await key('Escape')
   assert.equal((await saved()).snapshot.pilot.shield,48)
-  ok('scan reveals but leaves sleeper inert, opening a cache starts a visible delay')
-  await start(r=>{r.elapsed=RUN.duration-1.76;put(r.bag,'bolt',1)})
+  ok('scan reports a bearing but leaves sleeper inert, opening a cache starts a visible delay')
+  for(const keyName of ['g','m']){
+    await start(r=>{r.elapsed=RUN.duration-4;put(r.bag,'bolt',1)})
+    await key(keyName);await show('[data-countdown]')
+    await show('.failure-report')
+    const result=(await saved()).profile.last
+    assert.equal(result.outcome,'timeout')
+    assert.equal(result.time,RUN.duration)
+    ok(keyName+' countdown ends the sortie while the panel is still open')
+  }
   await show('.failure-report')
   const fail=(await saved()).profile
   assert.equal(fail.last.outcome,'timeout')
@@ -94,6 +108,28 @@ try{
   assert.match(await page.locator('#notice').innerText(),/备份/)
   await click('continue');await show('.detail-car')
   ok('unreadable primary opens last good backup')
+  // A deterministic first failure with one purchased drive.
+  const repairProfile=fresh()
+  repairProfile.modules=['v1']
+  repairProfile.fit.atlas.drive='v1'
+  const broken=new Raid(begin(repairProfile,0),l,nav)
+  const damagedSave=encodeSave({profile:repairProfile,snapshot:broken.snapshot()})
+  await page.evaluate(([k,d])=>localStorage.setItem(k,d),[SAVE_KEY,damagedSave])
+  await page.reload()
+  await click('continue');await show('#clock:not(:empty)')
+  await key('Escape');await click('abort');await click('approve')
+  await show('.failure-report')
+  assert.match(await page.locator('.failure-report').innerText(),/涡流驱动 损坏/)
+  assert.deepEqual((await saved()).profile.damaged,['v1'])
+  await click('return-base');await click('tab','tune');await click('slot','drive')
+  await show('[data-act="fix-module"]')
+  await snap('repair')
+  await click('fix-module','v1');await click('equip','v1')
+  const fixed=(await saved()).profile
+  assert.deepEqual(fixed.damaged,[])
+  assert.equal(fixed.fit.atlas.drive,'v1')
+  assert.equal(fixed.credits,repairProfile.credits-144)
+  ok('damaged module is unavailable until paid repair, then can be installed again')
   const disabled=await openGame(browser,1024,768,'',()=>{
     Object.defineProperty(window,'localStorage',{get(){throw new DOMException('Blocked in test','SecurityError')}})
   })

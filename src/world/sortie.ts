@@ -24,6 +24,10 @@ export function plan(seed:number):Plan{
   const ports:Port[]=rng.shuffle(PORTS.slice(1)).slice(0,2)
   if(intro||rng.chance(.55))ports.unshift(PORTS[0])
   else if(rng.chance(.56))ports.push(rng.pick(PORTS.slice(1).filter(p=>!ports.includes(p))))
+  // Keep the original event/weather stream for saved seeds. Replace the spawn-side exit separately.
+  const closed=PORTS.reduce((a,b)=>dist2(a,SPAWN)<dist2(b,SPAWN)?a:b)
+  const index=ports.indexOf(closed)
+  if(index>=0)ports[index]=new Rng(seed).fork(149).pick(PORTS.filter(p=>p!==closed&&!ports.includes(p)))
   return {seed,ports,weather:intro?'clear':rng.pick(WEATHER),event:rng.pick(ENCOUNTERS),district:intro?DISTRICTS[1]:rng.pick(DISTRICTS)}
 }
 const regionTypes:Record<Zone,BotKind[]>={
@@ -87,7 +91,7 @@ export function populate(layout:Layout,spec:Plan) {
   place(-25,348,'entry','supply')
   const signalSite=site(locations,spec.district,8,41,14)
   const event=place(signalSite.x,signalSite.z,spec.district.id,'signal')
-  event.discovered=true
+
   put(event.bag,spec.event.bonus,1)
   if(spec.event.key==='cargo'){
     // Keep event bonuses on a separate stream so they cannot move ordinary loot.

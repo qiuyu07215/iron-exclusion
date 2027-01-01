@@ -1,0 +1,132 @@
+{
+  "node": "v26.13.0",
+  "os": "win32 10.0.26300 x64",
+  "startedAt": "2027-01-01T08:50:35.910Z",
+  "bytes": 831719,
+  "sha256": "f64a1c1aa63edf50bc6c3d9152a9da1f18678d844923b8726509d8080272dfe7",
+  "runs": [
+    {
+      "name": "unit",
+      "status": 0,
+      "ms": 6256,
+      "passed": true
+    },
+    {
+      "name": "world-audit",
+      "status": 0,
+      "ms": 1669,
+      "passed": true
+    },
+    {
+      "name": "career",
+      "status": 0,
+      "ms": 2763,
+      "passed": true
+    },
+    {
+      "name": "acceptance",
+      "status": 0,
+      "ms": 34248,
+      "passed": true,
+      "errors": 0,
+      "warnings": 0
+    },
+    {
+      "name": "backups",
+      "status": 0,
+      "ms": 18353,
+      "passed": true,
+      "errors": 0,
+      "warnings": 0
+    },
+    {
+      "name": "assembly",
+      "status": 0,
+      "ms": 35909,
+      "passed": true,
+      "errors": 0,
+      "warnings": 0
+    },
+    {
+      "name": "interactions",
+      "status": 0,
+      "ms": 21555,
+      "passed": true,
+      "errors": 0,
+      "warnings": 0
+    },
+    {
+      "name": "handling",
+      "status": 0,
+      "ms": 31728,
+      "passed": true,
+      "errors": 0
+    },
+    {
+      "name": "combat",
+      "status": 0,
+      "ms": 77281,
+      "passed": true,
+      "errors": 0,
+      "warnings": 0
+    },
+    {
+      "name": "airlift",
+      "status": 0,
+      "ms": 83777,
+      "passed": true,
+      "errors": 0,
+      "warnings": 0
+    },
+    {
+      "name": "scenarios",
+      "status": 0,
+      "ms": 36778,
+      "passed": true,
+      "errors": 0,
+      "warnings": 0
+    },
+    {
+      "name": "landmarks",
+      "status": 0,
+      "ms": 55571,
+      "passed": true,
+      "errors": 0,
+      "warnings": 0
+    },
+    {
+      "name": "south",
+      "status": 0,
+      "ms": 39918,
+      "passed": true,
+      "errors": 0,
+      "warnings": 0
+    },
+    {
+      "name": "layouts",
+      "status": 0,
+      "ms": 35491,
+      "passed": true,
+      "errors": 0,
+      "warnings": 0
+    },
+    {
+      "name": "soak",
+      "status": 0,
+      "ms": 64640,
+      "passed": true,
+      "errors": 0,
+      "warnings": 0
+    },
+    {
+      "name": "resources",
+      "status": 0,
+      "ms": 39471,
+      "passed": true,
+      "errors": 0,
+      "warnings": 0
+    }
+  ],
+  "passed": true,
+  "durationMs": 585434
+}

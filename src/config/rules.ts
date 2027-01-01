@@ -1,6 +1,6 @@
 import type {Ground} from '../world/terrain'
 export const RUN={
-  duration:720,extractRadius:13,extractSeconds:5,interactRadius:8.2,
+  duration:480,extractRadius:13,extractSeconds:5,interactRadius:8.2,
   scanDuration:9,shieldWait:6,shieldRate:6,cellCost:9,energyReturn:2.7,energyWait:1.15,
   pulseSpeed:112,pulseLife:1.43,hostileSpeed:23,hostileLife:3.8,pulsePool:128,aimAssist:.115,
   neutralPitch:.105,eyeHeight:4.15,gunHeight:2.55,aimVertical:.076,aimSweep:.045,boostDuration:1.8,boostFraction:.35,phaseWait:32,
@@ -15,6 +15,6 @@ export const DRIVE={
   impactLoss:.22,offRoadBrake:9
 } as const
 export const ECON={
-  startingCredits:1450, repairUnit:3,kitPrice:145,successBase:215,successXp:115,
+  damageChance:.35,startingCredits:1450, repairUnit:3,kitPrice:145,successBase:215,successXp:115,
   perBotXp:26,perZoneXp:30,salvageXp:.038,failureXp:24,levelStart:360,levelGrowth:160,maxLevel:20
 } as const

@@ -1,3 +1,4 @@
+import {approachExit} from './remote-exit.mjs'
 import {getBrowser,openGame,output,gpuInfo,gameUrl} from './browser.mjs'
 import assert from 'node:assert/strict'
 import {writeFileSync} from 'node:fs'
@@ -78,15 +79,10 @@ try{
   step('drove with W, looted and opened inventory',{approach,z:first.pilot.z,load:await text('#load'),value:await text('#value')})
   await key('m');await visible('#region')
   await shot('07-map')
-  await click('port-marker','south')
+  assert.equal(await el('port-marker','south').count(),0)
+  await click('port-marker','west')
   await key('m');await waitLive()
-  await key('x')
-  await page.keyboard.down('s')
-  await visible('.evacuating',18000)
-  await page.keyboard.up('s')
-  await page.keyboard.down('Space')
-  await page.waitForTimeout(570)
-  await page.keyboard.up('Space')
+  await approachExit(page)
   await shot('08-extract')
   await visible('.success-report',12500)
   await shot('09-results')
@@ -107,10 +103,11 @@ try{
   await click('tab','shop')
   await shot('11-shop')
   await click('buy','v1')
+  assert.equal((await saved()).profile.credits,sold.profile.credits-720)
   await click('tab','tune');await click('equip','v1')
   await shot('12-tune')
   const after=await saved()
-  assert.equal(after.profile.credits,sold.profile.credits-720)
+  assert.equal(after.profile.credits,sold.profile.credits-720+290)
   assert.equal(after.profile.fit.atlas.drive,'v1')
   step('sold all six items, purchased and installed drive',{afterSale:sold.profile.credits,credits:after.profile.credits})
   await page.reload()

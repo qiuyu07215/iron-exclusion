@@ -1,0 +1,133 @@
+{
+  "sha256": "c6614c032d3573f31f17352999e0edd932896105966b757968542b8c9da3043b",
+  "browser": "159.0.4402.78",
+  "width": 1280,
+  "height": 720,
+  "quality": 0,
+  "views": [
+    {
+      "weather": "clear",
+      "seed": 716042,
+      "view": "entry",
+      "bearing": "北　000°",
+      "range": "55 m",
+      "file": "clear-entry.jpg"
+    },
+    {
+      "weather": "clear",
+      "seed": 716042,
+      "view": "beacon",
+      "bearing": "南　180°",
+      "range": "55 m",
+      "file": "clear-beacon.jpg"
+    },
+    {
+      "weather": "clear",
+      "seed": 716042,
+      "view": "extract",
+      "bearing": "南　180°",
+      "range": "9 m",
+      "file": "clear-extract.jpg"
+    },
+    {
+      "weather": "dust",
+      "seed": 1,
+      "view": "entry",
+      "bearing": "北　000°",
+      "range": "55 m",
+      "file": "dust-entry.jpg"
+    },
+    {
+      "weather": "dust",
+      "seed": 1,
+      "view": "beacon",
+      "bearing": "南　180°",
+      "range": "55 m",
+      "file": "dust-beacon.jpg"
+    },
+    {
+      "weather": "dust",
+      "seed": 1,
+      "view": "extract",
+      "bearing": "南　180°",
+      "range": "10 m",
+      "file": "dust-extract.jpg"
+    },
+    {
+      "weather": "rain",
+      "seed": 14,
+      "view": "entry",
+      "bearing": "北　000°",
+      "range": "55 m",
+      "file": "rain-entry.jpg"
+    },
+    {
+      "weather": "rain",
+      "seed": 14,
+      "view": "beacon",
+      "bearing": "南　180°",
+      "range": "55 m",
+      "file": "rain-beacon.jpg"
+    },
+    {
+      "weather": "rain",
+      "seed": 14,
+      "view": "extract",
+      "bearing": "南　180°",
+      "range": "3 m",
+      "file": "rain-extract.jpg"
+    },
+    {
+      "weather": "mist",
+      "seed": 5,
+      "view": "entry",
+      "bearing": "北　000°",
+      "range": "55 m",
+      "file": "mist-entry.jpg"
+    },
+    {
+      "weather": "mist",
+      "seed": 5,
+      "view": "beacon",
+      "bearing": "南　180°",
+      "range": "55 m",
+      "file": "mist-beacon.jpg"
+    },
+    {
+      "weather": "mist",
+      "seed": 5,
+      "view": "extract",
+      "bearing": "南　180°",
+      "range": "10 m",
+      "file": "mist-extract.jpg"
+    },
+    {
+      "weather": "night",
+      "seed": 25,
+      "view": "entry",
+      "bearing": "北　000°",
+      "range": "55 m",
+      "file": "night-entry.jpg"
+    },
+    {
+      "weather": "night",
+      "seed": 25,
+      "view": "beacon",
+      "bearing": "南　180°",
+      "range": "55 m",
+      "file": "night-beacon.jpg"
+    },
+    {
+      "weather": "night",
+      "seed": 25,
+      "view": "extract",
+      "bearing": "南　180°",
+      "range": "9 m",
+      "file": "night-extract.jpg"
+    }
+  ],
+  "passed": true,
+  "gpu": "ANGLE (AMD, AMD Radeon RX 7900 XT (0x0000744C) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "errors": [],
+  "warnings": []
+}

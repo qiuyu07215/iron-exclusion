@@ -1,16 +1,16 @@
-import {BRIDGES, DISTRICTS, HALF, POOLS, PORTS, ROWS} from '../config/map'
+import {BRIDGES, DISTRICTS, HALF, SPAWN, POOLS, PORTS, ROWS} from '../config/map'
 import {TRAILS} from '../world/trails'
 import type {Raid} from '../gameplay/raid'
 import type {Plan} from '../world/sortie'
 import {Rng, clamp,type Point} from '../core/math'
 import {elevation,riverZ} from '../world/terrain'
 import type {Layout} from '../world/layout'
-import {marked,echoContact} from '../gameplay/contacts'
+import {marked} from '../gameplay/contacts'
 
 export const MAP_HALF=HALF+28
 const SIDE=1536,N=MAP_HALF*2,GRID=HALF/4
 const mapX=(v:number)=>(v+MAP_HALF)*SIDE/N
-function atlas(layout:Layout){
+function atlas(layout:Layout,overview=false){
   const canvas=document.createElement('canvas')
   canvas.width=canvas.height=SIDE
   const g=canvas.getContext('2d')!
@@ -43,7 +43,7 @@ function atlas(layout:Layout){
     for(const p of path)g.lineTo(p.x,p.z)
     g.strokeStyle='#a38c67bc';g.lineWidth=6.4;g.stroke()
   }
-  for(const d of DISTRICTS){
+  if(!overview)for(const d of DISTRICTS){
     g.fillStyle=d.risk===3?'#ad6d4733':'#827a5038'
     g.beginPath();g.arc(d.x,d.z,d.r*.863,0,Math.PI*2);g.fill()
     g.lineWidth=1.2;g.setLineDash([4,6]);g.strokeStyle=d.risk===3?'#c4805991':'#cdad616e';g.stroke()
@@ -56,7 +56,7 @@ function atlas(layout:Layout){
   for(const z of ROWS){
     g.fillStyle='#64716a';g.fillRect(-HALF,z-4,HALF*2,8)
   }
-  for(const p of layout.props){
+  if(!overview)for(const p of layout.props){
     const tree=p.kind==='pine'||p.kind==='birch'
     if(tree||p.kind==='rock'){
       g.fillStyle=tree?'#5371578c':'#685f53a3'
@@ -85,8 +85,9 @@ export function pointOnMap(canvas:HTMLCanvasElement,e:MouseEvent) {
   return {x:clamp((e.clientX-b.left)/b.width*N-MAP_HALF,-HALF,HALF),z:clamp((e.clientY-b.top)/b.height*N-MAP_HALF,-HALF,HALF)}
 }
 export class Cartography {
+  private overview:HTMLCanvasElement
   private ground:HTMLCanvasElement
-  constructor(layout:Layout){this.ground=atlas(layout)}
+  constructor(layout:Layout){this.ground=atlas(layout);this.overview=atlas(layout,true)}
   paint(canvas:HTMLCanvasElement,spec:Plan,run?:Raid,mini=false) {
     const ctx=canvas.getContext('2d')!
     const center=mini&&run?run.p:{x:0,z:0}
@@ -94,7 +95,23 @@ export class Cartography {
     const width=canvas.width,scale=width/(range*2),factor=width/(mini?210:650)
     const from=mapX(-range+center.x),top=mapX(-range+center.z),area=range/MAP_HALF*SIDE
     ctx.fillStyle='#101b20';ctx.fillRect(0,0,width,width)
+    if(!mini){
+      // Keep the navigation grid and terrain hints, expose full detail only locally.
+      ctx.globalAlpha=.45
+      ctx.drawImage(this.overview,from,top,area,area,0,0,width,width)
+      ctx.globalAlpha=1
+      ctx.save()
+      ctx.beginPath()
+      const reveal=(p:Point,r:number)=>{
+        const x=width/2+p.x*scale,y=width/2+p.z*scale
+        ctx.moveTo(x+r*scale,y);ctx.arc(x,y,r*scale,0,Math.PI*2)
+      }
+      reveal(run?.p??SPAWN,145)
+      for(const d of DISTRICTS)if(run?.visited.includes(d.id))reveal(d,d.r+25)
+      ctx.clip()
+    }
     ctx.drawImage(this.ground,from,top,area,area,0,0,width,width)
+    if(!mini)ctx.restore()
     const point=(p:Point)=>({x:width/2+(p.x-center.x)*scale,y:width/2+(p.z-center.z)*scale})
     function dot(p:Point,r:number,c:string,square=false){
       const {x,y}=point(p),d=r*factor
@@ -114,8 +131,9 @@ export class Cartography {
       ctx.fillStyle=color;ctx.fillText(text,x,y+.25*factor)
     }
     if(!mini)for(const d of DISTRICTS){
+      if(!run?.adjacent(d))continue
       const pt=point(d)
-      label(pt.x,pt.y-21*factor,d.label,run?.markedDistrict===d?'#70e5ff':'#eee5ca',16)
+      label(pt.x,pt.y-21*factor,run.visited.includes(d.id)?d.label:'? '+d.code,run?.markedArea===d?'#70e5ff':'#eee5ca',16)
     }
     if(run?.p.scan){
       const pt=point(run.p)
@@ -129,12 +147,12 @@ export class Cartography {
       }
       for(const b of run.combat.bots){
         if(!marked(run.p,b,run.layout.index))continue
-        if(!echoContact(run.p,b)&&b.state!=='attack'&&!b.lockTime&&b.id!==run.p.target)continue
+        if(b.state!=='attack'&&!b.lockTime&&b.id!==run.p.target)continue
         dot(b,mini?3.4:4,b.state==='sleep'?'#92c4cd':'#ff7659')
       }
     }
     if(!run||run.signal.bag.length){
-      const pt=point(run?.signal??spec.district)
+      const pt=point(run?.signalTarget??spec.district)
       label(pt.x,pt.y,'◆','#ffad44',mini?14:21,false)
     }
     for(const p of PORTS){

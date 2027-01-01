@@ -44,6 +44,7 @@ function safeReport(src:Report):Report|undefined{
     opened:num(src.opened),kills:num(src.kills),elites:num(src.elites),distance:num(src.distance),scored:num(src.scored),
     scans:num(src.scans),repairs:num(src.repairs),kits:num(src.kits),restored:num(src.restored),rescued:!!src.rescued,
     visited:subset(src.visited,zones),tasks:subset(src.tasks,knownTasks),event:!!src.event,port:exits.includes(src.port)?src.port:'',
+    damagedModule:src.damagedModule&&MODULE_BY_ID.has(src.damagedModule)?src.damagedModule:undefined,
     blueprints:subset(src.blueprints,FIELD_MODULES.map(m=>m.id)),finalFit:safeFit(src.finalFit,[...MODULE_BY_ID.keys()])
   }
 }
@@ -53,12 +54,13 @@ function normalize(raw:Profile):Profile{
   p.unlocked=[...new Set([...p.unlocked,...subset(raw.unlocked,HULLS)])]
   if(p.unlocked.includes(raw.selected))p.selected=raw.selected
   p.modules=subset(raw.modules,[...MODULE_BY_ID.keys()])
+  p.damaged=subset(raw.damaged,p.modules)
   p.spares=num(raw.spares,0,RUN.maxKits-RUN.starterKits)
   p.tasks=subset(raw.tasks,knownTasks)
   for(const h of HULLS){
     const max=VEHICLES[h].stats.hp
     p.hp[h]=Math.max(1,num(raw.hp?.[h],max,max))
-    p.fit[h]=safeFit(raw.fit?.[h],p.modules)
+    p.fit[h]=safeFit(raw.fit?.[h],p.modules.filter(id=>!p.damaged.includes(id)))
   }
   p.stock=cleanBag(raw.stock)
   if(raw.totals){
@@ -90,17 +92,26 @@ function validSnapshot(s:Snapshot,p:Profile):boolean{
     return typeof n==='number'&&Number.isFinite(n)&&Math.abs(n)<1e10
   })
   if(!s||!s.launch||!s.pilot||!point(s.pilot)||s.pilot.hp<=0||!Number.isFinite(s.pilot.hp)||
-    !Number.isFinite(s.elapsed)||s.elapsed<0||s.elapsed>=RUN.duration||
+    !Number.isFinite(s.elapsed)||s.elapsed<0||s.elapsed>=720||
     !Number.isInteger(s.launch.seed)||s.launch.seed<0||s.launch.seed>0xffffffff||
     s.launch.hull!==p.selected||s.pilot.hull!==p.selected||!bag(s.bag)||
     !Array.isArray(s.boxes)||s.boxes.length<INITIAL_CONTAINERS||s.boxes.length>4096||
     !Array.isArray(s.bots)||s.bots.length!==INITIAL_ROBOTS||
     (s.felled!==undefined&&(!Array.isArray(s.felled)||s.felled.length>10000||!s.felled.every(Number.isSafeInteger)))||
     !Array.isArray(s.pulse)||s.pulse.length!==RUN.pulsePool||!Array.isArray(s.visited))return false
-  s.launch.available=[...p.modules]
-  const fit=safeFit(s.fit??s.launch.fit,[...p.modules,...FIELD_MODULES.map(m=>m.id)])
+  // Pre-countdown v4 saves keep their original time budget for this sortie only.
+  const migrating=s.planning===undefined
+  s.legacyDuration=migrating||s.legacyDuration===true
+  if(s.planning===undefined)s.planning=0
+  if(!Number.isFinite(s.planning)||s.planning<0||s.elapsed+s.planning>=(s.legacyDuration?720:RUN.duration))return false
+  s.surveyed=subset(s.surveyed,zones)
+  s.launch.available=p.modules.filter(id=>!p.damaged.includes(id))
+  s.usedModules=subset(s.usedModules,s.launch.available)
+  const fit=safeFit(s.fit??s.launch.fit,[...s.launch.available,...FIELD_MODULES.map(m=>m.id)])
   s.fit=fit
   const stats=statsFor(p.selected,fit)
+  if(migrating&&fit.cell==='c1'&&s.pilot.energy<=stats.energy+44)s.pilot.energy=Math.min(s.pilot.energy,stats.energy)
+  if(migrating&&s.boxes[SIGNAL_INDEX]&&!s.boxes[SIGNAL_INDEX].opened)s.boxes[SIGNAL_INDEX].discovered=false
   if(!finite(s,'progress distance opened scans repairs kills scored rng goods')||
      s.progress<0||s.progress>RUN.extractSeconds||s.kills<0||s.kills>s.bots.length||
      !finite(s.launch,'hp kits')||!finite(s.pilot,'yaw upper velocity spin travel steerTravel y pitch roll bob bump energy shield kits pulse recharge reflect jam hurt ping scan repair kick target barrier phaseDelay impactAngle hitConfirm lastHit')||

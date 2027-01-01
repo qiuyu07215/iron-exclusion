@@ -10,7 +10,7 @@ const snap=n=>page.screenshot({path:output+'/flight-'+n+'.png'})
 const data=()=>page.evaluate(()=>JSON.parse(JSON.parse(localStorage.getItem('iron-exclusion.career')).payload).snapshot)
 const at=t=>page.waitForFunction(seconds=>{
   const parts=document.getElementById('clock')?.textContent.split(':')
-  return parts&&12*60-Number(parts[0])*60-Number(parts[1])>=seconds
+  return parts&&8*60-Number(parts[0])*60-Number(parts[1])>=seconds
 },t,{timeout:89000})
 try{
   await click('new')

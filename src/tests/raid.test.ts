@@ -20,13 +20,13 @@ test('sortie seed controls event, sites, machines, exits and weather',()=>{
   for(let seed=0;seed<100;seed++){
     const s=plan(seed),world=populate(layout,s)
     weather.add(s.weather);signals.add(s.event.key)
-    for(const port of s.ports)exits.add(port.id)
+    for(const port of s.ports){assert.notEqual(port.id,'south');exits.add(port.id)}
     assert.equal(new Set(s.ports).size,s.ports.length)
     assert.ok(s.ports.length>=2)
     assert.ok(world.boxes.length>=75&&world.bots.length>=28)
     for(const p of [...world.boxes,...world.bots])assert.ok(!layout.index.blocked(p.x,p.z,2.75),seed+' / '+p.kind+' x'+p.x+' z'+p.z)
   }
-  assert.equal(weather.size,5);assert.equal(exits.size,PORTS.length);assert.equal(signals.size,3)
+  assert.equal(weather.size,5);assert.equal(exits.size,PORTS.length-1);assert.equal(signals.size,3)
 })
 test('all candidate exits and featured caches have open routes from entry',()=>{
   for(const p of PORTS)assert.ok(nav.path(SPAWN,p,2.22,44000).length>0,p.name)
@@ -35,7 +35,7 @@ test('all candidate exits and featured caches have open routes from entry',()=>{
     assert.ok(nav.path(SPAWN,s.signal,2.22,44000).length>0)
   }
 })
-test('first run driven via inputs collects, drops, retrieves and evacuates',()=>{
+test('entry loot, disabled southern station and remote evacuation survive restore',()=>{
   const raid=play()
   for(let n=0;n<110;n++)raid.step({...idleAxes(),throttle:1},STEP)
   const box=raid.open()!
@@ -48,11 +48,14 @@ test('first run driven via inputs collects, drops, retrieves and evacuates',()=>
   assert.equal(raid.takeAll(dropped),1);assert.equal(volume(raid.bag),total)
   const next=Raid.restore(raid.snapshot(),layout,nav)
   for(const run of [raid,next]){
-    for(let i=0;i<900&&!run.result;i++){
-      run.step({...idleAxes(),throttle:run.p.z<375?-1:0,brake:run.p.z>=375},STEP)
-    }
+    Object.assign(run.p,{x:0,z:379,velocity:0})
+    for(let i=0;i<360;i++)run.step({...idleAxes(),brake:true},STEP)
+    assert.equal(run.evac.progress,0)
+    const port=run.nearest
+    Object.assign(run.p,{x:port.x,z:port.z})
+    for(let i=0;i<360&&!run.result;i++)run.step({...idleAxes(),brake:true},STEP)
     assert.equal(run.result?.outcome,'extracted')
-    assert.equal(run.result?.port,PORTS[0].name)
+    assert.equal(run.result?.port,port.name)
     assert.equal(units(run.result!.bag),6)
     assert.equal(run.finish('abort').outcome,'extracted')
   }

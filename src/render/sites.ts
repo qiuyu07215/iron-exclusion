@@ -4,7 +4,7 @@ import { RUN } from '../config/rules'
 import { PORTS, type Port } from '../config/map'
 import type { Cache, CacheKind } from '../inventory/loot'
 import {groundY, slope} from '../world/terrain'
-import { dist, dist2, TAU } from '../core/math'
+import { dist, mix, smooth, TAU } from '../core/math'
 import { Batch } from './geometry'
 import {puffTexture,weatheredTexture} from './textures'
 import {prepareShadows} from './engine'
@@ -61,6 +61,7 @@ function beacon(color:number,h:number,w:number){
 function portModel(p:Port,active:boolean){
   const root=new T.Group(),r=RUN.extractRadius
   const b=new Batch(),col=active?0x62ffcb:0xc3533d
+  let signal:{marker:T.Group,beam:T.Mesh}|undefined
   root.position.set(p.x,groundY(p.x,p.z),p.z)
   if(active){
     for(let i=0;i<48;i++){
@@ -72,10 +73,10 @@ function portModel(p:Port,active:boolean){
         b.box(col,x,y+2.096,z,.373,.263,.373)
       }
     }
-    const marker=new T.Group()
-    marker.name='signal'
+    const marker=new T.Group(),beam=beacon(col,38,1)
+    signal={marker,beam}
     marker.rotation.y=Math.abs(p.x)>0?Math.PI/2:0
-    marker.add(beacon(col,38,.34))
+    marker.add(beam)
     root.add(marker)
     const ring=new T.Mesh(new T.CylinderGeometry(r,r,4,56,1,true),new T.MeshBasicMaterial({color:col,transparent:true,opacity:.103,depthWrite:false,side:T.DoubleSide}))
     ring.position.y=1.42;root.add(ring)
@@ -93,7 +94,7 @@ function portModel(p:Port,active:boolean){
     b.box(col,x,y+8,z,3.38,.35,3.38)
   }
   root.add(b.mesh(new T.MeshBasicMaterial({vertexColors:true,toneMapped:false}),false,false))
-  return root
+  return {root,signal}
 }
 export class Sites{
   readonly root=new T.Group()
@@ -102,12 +103,12 @@ export class Sites{
   private metal=new T.MeshStandardMaterial({vertexColors:true,metalness:.24,roughness:.68,map:weatheredTexture()})
   private glow=new T.MeshBasicMaterial({vertexColors:true,toneMapped:false})
   private spriteMap=puffTexture()
-  private ports:T.Group[]=[]
+  private ports:ReturnType<typeof portModel>[]=[]
   constructor(private raid:Raid){
     for(const p of PORTS){
       const m=portModel(p,raid.spec.ports.includes(p))
-      m.name='port-'+p.id
-      this.ports.push(m);this.root.add(m)
+      m.root.name='port-'+p.id
+      this.ports.push(m);this.root.add(m.root)
     }
     for(const box of raid.boxes)this.append(box)
   }
@@ -134,21 +135,24 @@ export class Sites{
       if(!m.visible)continue
       const t=b.kind==='drop'||b.kind==='salvage'?.681:1
       m.scale.setScalar(t*Math.max(.09,Math.min(1,(d-1.3)*.538)))
-      const scanned=p.scan>0&&d<p.stats.scan,special=b.kind==='signal'
-      m.children[1].visible=scanned||special||d<30
+      const special=b.kind==='signal'&&b.discovered
+      m.children[1].visible=special||d<30
       const flare=m.children[2] as T.Sprite
-      flare.visible=special||scanned||d<RUN.cacheGlow
-      flare.material.opacity=scanned||special?.69:.28
+      flare.visible=special||d<RUN.cacheGlow
+      flare.material.opacity=special?.69:.28
       flare.position.y=1.712+.128*Math.sin(time*2.2+i)
-      if(m.children[3])m.children[3].visible=special||scanned
+      if(m.children[3])m.children[3].visible=special
     }
     for(let i=0;i<this.ports.length;i++){
-      const port=this.ports[i],d=dist2(p,PORTS[i])
-      port.visible=d<340**2
-      const beam=port.getObjectByName('signal')
-      if(beam){
-        beam.visible=d>(RUN.extractRadius+1)**2
-        beam.position.y=.39*Math.sin(time*2.4)
+      const {root,signal}=this.ports[i],d=dist(p,PORTS[i])
+      root.visible=d<340
+      if(signal){
+        const {marker,beam}=signal
+        marker.visible=d>RUN.extractRadius+1
+        marker.position.y=.39*Math.sin(time*2.4)
+        // Keep the original distant silhouette beyond the HUD label range.
+        const radius=mix(.18,.34,smooth(90,220,d))
+        beam.scale.set(radius,1,radius)
       }
     }
   }

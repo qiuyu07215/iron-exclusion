@@ -1,4 +1,4 @@
-import { DISTRICTS, type Zone } from '../config/map'
+import { DISTRICTS, type Zone, type District } from '../config/map'
 import {FIELD_MODULES,statsFor,type Fitting,type Hull,type Slot} from '../config/vehicles'
 import {mountedSamples,planSwap} from '../vehicle/fitting'
 import { RUN } from '../config/rules'
@@ -13,18 +13,20 @@ import {arrival,flyOver,landCache,FLIGHT,type Airlift} from '../world/airlift'
 import {Combat, pilot, type Pilot} from './combat'
 import {Navigation} from '../ai/navigation'
 import type {Layout} from '../world/layout'
+import {echoContact} from './contacts'
 import type {Robot} from '../ai/brain'
 
 export interface Launch {seed:number;hull:Hull;fit:Fitting;hp:number;kits:number;available?:string[]}
 export interface Marker extends Point {name:string}
 export interface Debrief {
   seed:number;hull:Hull;outcome:Outcome;time:number;hp:number;bag:Bag;visited:Zone[];kills:number;scored:number
-  finalFit?:Fitting
+  finalFit?:Fitting;usedModules?:string[]
   opened:number;event:boolean;elites:number;kits:number;port:string;distance:number;scans:number;repairs:number
 }
 export interface Snapshot {
   launch:Launch;elapsed:number;distance:number;pilot:Pilot;bots:Robot[];boxes:Cache[];bag:Bag;marker?:Marker;fit?:Fitting
   visited:Zone[];opened:number;scans:number;repairs:number;kills:number;scored:number;progress:number
+  legacyDuration?:boolean;planning?:number;surveyed?:Zone[];usedModules?:string[]
   felled?:number[]
   pulse:Combat['pool'];rng:number;goods:number;airlift?:Airlift
 }
@@ -44,6 +46,10 @@ export class Raid{
   private travel=0
   visited:Zone[]=[]
   elapsed=0
+  legacyDuration=false
+  planning=0
+  surveyed:Zone[]=[]
+  usedModules=new Set<string>()
   opened=0
   scans=0
   repairs=0
@@ -58,6 +64,7 @@ export class Raid{
     const {boxes,bots,event}=populate(layout,this.spec)
     this.signal=event;this.boxes=boxes
     this.fit={...launch.fit}
+    for(const id of Object.values(this.fit))this.usedModules.add(id)
     this.licensed=[...new Set([...(launch.available??[]),...Object.values(launch.fit)])]
     this.p=pilot(launch.hull,launch.fit,launch.hp,launch.kits)
     this.combat=new Combat(this.p,bots,nav.fork(),new Rng(launch.seed).fork(448))
@@ -75,6 +82,7 @@ export class Raid{
     if(!tx.ok)return tx
     this.bag.splice(0,this.bag.length,...tx.bag)
     this.fit=tx.next
+    if(id&&this.licensed.includes(id))this.usedModules.add(id)
     const p=this.p
     p.stats=statsFor(p.hull,this.fit)
     // Capacity can change. Installing a part must never refill resources or end cooldowns.
@@ -83,14 +91,50 @@ export class Raid{
     if(this.nearby&&dist2(this.nearby,p)>this.interactRadius**2)this.nearby=undefined
     return {ok:true,message:tx.message}
   }
-  get remaining(){return Math.max(0,RUN.duration-this.elapsed)}
+  get spent(){return this.elapsed+this.planning}
+  get remaining(){return Math.max(0,(this.legacyDuration?720:RUN.duration)-this.spent)}
+  // World time stays frozen, including flight events, cooldowns and extraction progress.
+  planFor(dt:number){
+    if(this.result)return
+    this.planning+=Math.min(this.remaining,Math.max(0,dt))
+    if(this.remaining<=1e-7)this.finish('timeout')
+  }
+  knowsRisk(d:District){return this.visited.includes(d.id)||this.surveyed.includes(d.id)}
+  adjacent(d:District){
+    return this.knowsRisk(d)||dist2(this.p,d)<350**2||
+      DISTRICTS.some(v=>this.visited.includes(v.id)&&dist2(v,d)<470**2)
+  }
+  get signalTarget(){
+    return this.signal.discovered?this.signal:this.spec.district
+  }
+  get echoes(){
+    const p=this.p,range=p.scan?p.stats.scan:p.stats.passive
+    if(!range)return ''
+    const contacts=new Map<string,{d:number;point:Point}>()
+    function add(kind:string,point:Point){
+      const d=Math.sqrt(dist2(p,point))
+      if(d<(contacts.get(kind)?.d??Infinity))contacts.set(kind,{d,point})
+    }
+    for(const b of this.boxes)if(!b.discovered&&b.bag.length&&dist2(p,b)<=range**2)add('物资',b)
+    if(p.scan)for(const b of this.combat.bots)if(echoContact(p,b))add('机械',b)
+    return [...contacts].map(([kind,{d,point}])=>{
+      const sector=Math.round(Math.atan2(point.x-p.x,p.z-point.z)*4/Math.PI)
+      const dir=['北','东北','东','东南','南','西南','西','西北'][(sector+8)%8]
+      const lo=Math.floor(d/30)*30
+      return kind+' '+dir+' '+lo+'–'+(lo+30)+' m'
+    }).join('　')||(p.scan?'未发现新信号':'')
+  }
   get signalAcquired(){return this.signal.opened&&quantity(this.signal.bag,'beacon')===0&&quantity(this.bag,'beacon')>0}
   get first(){return this.boxes[0]}
   get meters(){return this.travel}
   get nearest(){return this.evac.nearest(this.p)}
-  get markedDistrict(){
+  get markedArea(){
     const m=this.marker
-    return m?DISTRICTS.find(d=>dist2(d,m)<.01):undefined
+    return m?DISTRICTS.find(d=>this.adjacent(d)&&dist2(d,m)<.01):undefined
+  }
+  get markedDistrict(){
+    const area=this.markedArea
+    return area&&this.visited.includes(area.id)?area:undefined
   }
   get activeHint():Marker{
     if(this.marker)return this.marker
@@ -132,12 +176,14 @@ export class Raid{
     if(this.marker&&dist2(this.p,this.marker)<RUN.markerRadius**2){
       this.marker=undefined;this.notice.push('已抵达标记点')
     }
+    for(const d of DISTRICTS){
+      if(!this.knowsRisk(d)&&dist2(d,this.p)<(d.r+(this.p.scan?this.p.stats.scan:25))**2)this.surveyed.push(d.id)
+    }
     let closest=Infinity
     this.nearby=undefined
     for(const box of this.boxes){
       const d=dist2(box,this.p)
-      if(!box.discovered&&d<(this.p.scan>0?this.p.stats.scan:this.p.stats.passive??RUN.viewCacheRadius)**2&&
-        (this.p.scan||this.p.stats.passive||this.combat.nav.index.clear(this.p,box,.2)))box.discovered=true
+      if(!box.discovered&&d<RUN.viewCacheRadius**2&&this.combat.nav.index.clear(this.p,box,.2))box.discovered=true
       if(!box.bag.length||d>this.interactRadius**2||d>=closest)continue
       if(!this.combat.nav.index.clear(this.p,box,.2))continue
       closest=d;this.nearby=box
@@ -192,14 +238,14 @@ export class Raid{
     if(this.result)return this.result
     const bag=copyBag(this.bag)
     for(const id of this.mounted)put(bag,id,1)
-    this.result={seed:this.spec.seed,hull:this.p.hull,outcome,time:this.elapsed,hp:Math.ceil(this.p.hp),bag,finalFit:{...this.fit},
+    this.result={seed:this.spec.seed,hull:this.p.hull,outcome,time:this.spent,usedModules:[...this.usedModules],hp:Math.ceil(this.p.hp),bag,finalFit:{...this.fit},
       visited:[...this.visited],kills:this.combat.kills,scored:this.combat.scored,opened:this.opened,
       event:this.signalAcquired,elites:this.combat.bots.filter(b=>b.state==='offline'&&b.kind==='prime').length,
       kits:this.p.kits,port:this.evac.current?.name||'',distance:this.travel,scans:this.scans,repairs:this.repairs}
     return this.result
   }
   snapshot():Snapshot{
-    return structuredClone({launch:this.launch,fit:this.fit,elapsed:this.elapsed,distance:this.travel,pilot:this.p,bots:this.combat.bots,boxes:this.boxes,bag:this.bag,
+    return structuredClone({launch:this.launch,fit:this.fit,elapsed:this.elapsed,legacyDuration:this.legacyDuration,planning:this.planning,surveyed:this.surveyed,usedModules:[...this.usedModules],distance:this.travel,pilot:this.p,bots:this.combat.bots,boxes:this.boxes,bag:this.bag,
       marker:this.marker,visited:this.visited,opened:this.opened,scans:this.scans,repairs:this.repairs,kills:this.combat.kills,scored:this.combat.scored,
       felled:[...this.combat.nav.index.felled],progress:this.evac.progress,pulse:this.combat.pool,rng:this.combat.rng.state,goods:this.goods.state,
       ...(this.airlift?{airlift:this.airlift}:{})})
@@ -218,6 +264,9 @@ export class Raid{
     }
     raid.combat.bots.splice(0,Infinity,...s.bots)
     raid.combat.pool.splice(0,Infinity,...s.pulse)
+    raid.legacyDuration=!!s.legacyDuration
+    raid.planning=s.planning??0;raid.surveyed=s.surveyed??[]
+    for(const id of s.usedModules??Object.values(raid.fit))if(raid.licensed.includes(id))raid.usedModules.add(id)
     raid.elapsed=s.elapsed;raid.travel=s.distance;raid.marker=s.marker
     raid.visited=s.visited;raid.opened=s.opened;raid.scans=s.scans;raid.repairs=s.repairs
     raid.combat.kills=s.kills;raid.combat.scored=s.scored

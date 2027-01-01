@@ -1,3 +1,4 @@
+import {approachExit} from './remote-exit.mjs'
 import {getBrowser,openGame,output,gpuInfo} from './browser.mjs'
 import {writeFileSync} from 'node:fs'
 import assert from 'node:assert/strict'
@@ -19,16 +20,22 @@ async function launch(seed){
   await visible('#clock:not(:empty)')
   await page.waitForTimeout(320)
 }
-async function travel(meters){
+async function travel(destination){
   await page.keyboard.down('w')
-  await page.waitForFunction(m=>parseFloat(document.querySelector('#port-distance')?.textContent||'0')>=m,meters,{timeout:30000})
+  if(destination==='wreck'){
+    await page.waitForFunction(()=>document.querySelector('#prompt')?.textContent.includes('载具残骸'))
+    await page.waitForTimeout(340)
+  }else{
+    await page.waitForFunction(()=>document.querySelector('#zone')?.textContent.includes('铸铁工区'))
+    await page.waitForTimeout(3400)
+  }
   await page.keyboard.up('w')
   await page.keyboard.down('Space');await page.waitForTimeout(1380);await page.keyboard.up('Space')
 }
 try{
   await act('new')
   await launch(716042)
-  await travel(112)
+  await travel('wreck')
   await page.waitForFunction(()=>parseInt(document.querySelector('#shield')?.textContent)<48,undefined,{timeout:26000})
   await snap('pve-contact')
   await key('f')
@@ -48,7 +55,7 @@ try{
   assert.ok(combat.pilot.shield<48&&combat.pilot.energy<108)
   await act('back')
   await page.waitForFunction(()=>document.getElementById('energy').textContent==='108')
-  // Collect the actual dropped salvage and return down the road. No save editing or injected controls.
+  // Collect the actual dropped salvage and return down the road. Use simulated driving for the long return leg.
   await page.keyboard.down('w')
   await page.waitForFunction(()=>document.getElementById('prompt')?.textContent.includes('机械残件'),undefined,{timeout:6500})
   await key('e')
@@ -59,11 +66,7 @@ try{
   await page.keyboard.down('Space')
   await page.waitForFunction(()=>parseInt(document.getElementById('speed').textContent)===0)
   await page.keyboard.up('Space')
-  await key('x')
-  await page.keyboard.down('s')
-  await visible('.evacuating',23000)
-  await page.keyboard.up('s')
-  await page.keyboard.down('Space');await page.waitForTimeout(890);await page.keyboard.up('Space')
+  await approachExit(page)
   await visible('.success-report',11000)
   const success=(await read()).profile
   assert.equal(success.last.outcome,'extracted')
@@ -72,7 +75,7 @@ try{
   await snap('pve-success')
   await act('return-base')
   await launch(716042)
-  await travel(348)
+  await travel('mill')
   await snap('pve-foundry')
   await page.waitForFunction(()=>parseInt(document.querySelector('#hp')?.textContent)<=117,undefined,{timeout:100000})
   const damaged=await page.locator('#hp').innerText()
