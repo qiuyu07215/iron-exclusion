@@ -2,7 +2,7 @@
 
 单人 3D 载具搜打撤游戏，中文界面。一次出击有 12 分钟。可以在途中给车架换件，把发现的试制件带回基地，解锁以后能反复使用的图纸。
 
-**[下载单文件游戏](https://github.com/qiuyu07215/iron-exclusion/releases/latest/download/index.html)**　·　[本地入口](dist/index.html)　·　[游戏规则](GAME_DESIGN.md)　·　[实机截图](docs/screenshots/README.md)　·　[验收报告](TEST_REPORT.md)
+**[在线游玩 · GitHub Pages](https://qiuyu07215.github.io/iron-exclusion/)**　·　**[下载单文件游戏](https://github.com/qiuyu07215/iron-exclusion/releases/latest/download/index.html)**　·　[本地入口](dist/index.html)　·　[游戏规则](GAME_DESIGN.md)　·　[实机截图](docs/screenshots/README.md)　·　[验收报告](TEST_REPORT.md)
 
 ![初次出击，南线回收站](docs/screenshots/04-entry.png)
 
