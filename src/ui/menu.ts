@@ -1,3 +1,4 @@
+import {version} from '../../package.json'
 import {Rng} from '../core/math'
 import {VEHICLES} from '../config/vehicles'
 import type {Profile} from '../progression/profile'
@@ -56,7 +57,7 @@ export function menu(profile:Profile|undefined,s:Settings,stored:boolean,fullscr
         </button>`).join('')}
       </nav>
     </div>
-    <div class="title-bottom"><span class="store-state ${stored?'':'warn'}"><i></i>${stored?has?session?'已保存局内进度':'本地存档　/　LV. '+levelOf(profile):'本地单人模式':'仅本次会话'}</span><button class="manage-backup" data-act="backups">${icon('save',15)} 存档管理</button><span>V1.1.0</span></div>
+    <div class="title-bottom"><span class="store-state ${stored?'':'warn'}"><i></i>${stored?has?session?'已保存局内进度':'本地存档　/　LV. '+levelOf(profile):'本地单人模式':'仅本次会话'}</span><button class="manage-backup" data-act="backups">${icon('save',15)} 存档管理</button><span>V${version}</span></div>
     <div class="showcase-id"><b>${vehicle.code}</b><span>${vehicle.name}　/　${vehicle.role}</span><i></i></div>
   </section>`
 }
@@ -114,7 +115,7 @@ export function backups(p:Profile|undefined){
 }
 export function credits(){
   return `<section class="dialog credits-dialog">${modalHeader('制作信息','PRODUCTION')}
-    <div class="credit-brand">${symbol()}<div><b>钢铁禁区</b><small>IRON EXCLUSION　/　1.1.0</small></div></div>
+    <div class="credit-brand">${symbol()}<div><b>钢铁禁区</b><small>IRON EXCLUSION　/　${version}</small></div></div>
     <p>一款单人载具探索与撤离游戏。你在第 17 区驾驶回收载具，寻找工业遗物，拾取失联站点的信号。</p>
     <div class="credit-row"><span>设计与开发</span><b>Codex</b></div>
     <div class="credit-row"><span>场景与模型</span><b>Three.js · 程序化几何与材质</b></div>
